@@ -1,1102 +1,478 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>USB Gaming Mic 使用说明书</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Barlow+Semi+Condensed:wght@600;700&family=Caveat:wght@600;700&display=swap">
 <style>
-/* 版式：一栏小册子（最宽 46rem），像一本家电说明书。每章一个大标题，先图后字；打印时每章另起一页。
-   颜色取自麦克风本身：白上盖、灰下壳、黑字，再加上电平灯的绿、黄、橙、红。 */
+/* 纸质说明书：A4 打印。颜色：黑色机身 + 橙色编号，加上电平灯的绿、黄、橙、红 */
 :root{
-  --paper:#f4f5f7; --card:#ffffff; --ink:#1b1f26; --muted:#59616e; --rule:#d9dde3;
-  --accent:#1f3a5f; --accent-ink:#ffffff; --tint:#e8edf4; --warn-tint:#fbeceb;
-  --good:#1d7f47; --bad:#b8382d;
-  --shell:#f3f3f1; --shell-low:#7b838f; --shell-ink:#16181c; --outline:#8f96a0;
-  --win:#2a2e35; --led-off:#464c56;
-  --led-g:#35c463; --led-y:#ffcf33; --led-o:#ff8a2a; --led-r:#ff4336; --led-w:#ffffff;
-  --metal:#3d424a; --metal-hi:#6d747e; --foam:#2c3037;
-  --skin:#f3d2bd; --hair:#3a2a24; --hoodie:#1f3a5f;
-  --f-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-  --f-label:"Barlow Semi Condensed","Bahnschrift","Arial Narrow",sans-serif;
-  --f-hand:"Caveat","Segoe Print","Comic Sans MS",cursive;
+  --paper:#ffffff; --card:#ffffff; --ink:#1b1f26; --muted:#5b636f; --rule:#d5d9df;
+  --accent:#e8590c; --tint:#fdf0e8; --blue:#1f5fa8; --blue-tint:#eaf1fa;
+  --good:#1d7f47; --bad:#c0392b;
+  --led-g:#35c463; --led-y:#f5c400; --led-o:#ff8a2a; --led-r:#ff4336;
+  --f-body:"Noto Sans SC","Microsoft YaHei",sans-serif;
+  --f-label:"Bahnschrift","Arial Narrow",sans-serif;
+  --f-hand:"Segoe Print","Comic Sans MS",cursive;
+  color-scheme:light;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --paper:#121519; --card:#1a1e24; --ink:#e8eaee; --muted:#a0a8b4; --rule:#2b3139;
-    --accent:#9cbbe6; --accent-ink:#0f1a2a; --tint:#1c2430; --warn-tint:#2b1d1c;
-    --good:#4fc283; --bad:#ff7a6e;
-    --shell:#e4e6e9; --shell-low:#747c88; --outline:#5d646e; --win:#22262c; --led-off:#3e444d;
-    --metal:#5a616b; --metal-hi:#8a919b; --foam:#3a3f47; --hoodie:#4f6f9a;
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --paper:#121519; --card:#1a1e24; --ink:#e8eaee; --muted:#a0a8b4; --rule:#2b3139;
-  --accent:#9cbbe6; --accent-ink:#0f1a2a; --tint:#1c2430; --warn-tint:#2b1d1c;
-  --good:#4fc283; --bad:#ff7a6e;
-  --shell:#e4e6e9; --shell-low:#747c88; --outline:#5d646e; --win:#22262c; --led-off:#3e444d;
-  --metal:#5a616b; --metal-hi:#8a919b; --foam:#3a3f47; --hoodie:#4f6f9a;
-  color-scheme:dark;
-}
-
-*{box-sizing:border-box}
-body{background:var(--paper);color:var(--ink);font:400 17px/1.8 var(--f-body);-webkit-text-size-adjust:100%}
-.wrap{max-width:46rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:2.5rem 4rem}
-h1,h2,h3{text-wrap:balance;margin:0}
+@page{size:A4;margin:15mm 17mm 17mm;
+  @bottom-center{content:counter(page);font:10pt "Bahnschrift",sans-serif;color:#7a828e}}
+@page :first{@bottom-center{content:none}}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html{background:#e9eaec}
+body{margin:0;color:var(--ink);font:400 11.5pt/1.75 var(--f-body)}
+main{max-width:176mm;margin:0 auto;background:var(--paper)}
+@media screen{ main{padding:15mm 17mm;margin:8mm auto} .chapter{margin-top:14mm} }
+h1,h2,h3{margin:0}
 p{margin:0}
-a{color:var(--accent)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.muted{color:var(--muted)}
+.small{font-size:.9em}
 
 /* 封面 */
-.cover{display:grid;gap:1rem;padding-bottom:1rem}
-.to{font:700 2.1rem/1 var(--f-hand);color:var(--accent);transform:rotate(-3deg);transform-origin:left;width:max-content}
-.cover h1{font:700 clamp(3.2rem,12vw,5.4rem)/.95 var(--f-label);letter-spacing:.005em}
-.cover .sub{font-weight:900;font-size:1.35rem;letter-spacing:.12em}
-.cover .lead{color:var(--muted);max-width:34em}
-.hero{margin:.5rem 0 0}
+.cover{display:grid;gap:4mm;padding-top:18mm}
+.to{font:700 26pt/1 var(--f-hand);color:var(--accent);transform:rotate(-3deg);transform-origin:left;width:max-content}
+.cover h1{font:700 46pt/.95 var(--f-label);letter-spacing:.01em}
+.cover .sub{font-weight:900;font-size:16pt;letter-spacing:.14em}
+.cover .lead{color:var(--muted);max-width:30em}
+.first{margin-top:6mm;border:2.5px solid var(--bad);border-radius:4mm;padding:5mm 6mm;display:grid;gap:2mm}
+.first .t{font-size:15pt;font-weight:900;color:var(--bad)}
+.first .seq{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:center;gap:2mm;margin-top:1mm}
+.first .seq .s{border:1.5px solid var(--rule);border-radius:2mm;padding:1.5mm 1mm;text-align:center;font-weight:700;font-size:10.5pt;line-height:1.4}
+.first .seq .s.hot{border-color:var(--bad);color:var(--bad)}
+.first .seq .arr{color:var(--muted)}
+.nw{white-space:nowrap}
+.toc{margin-top:8mm}
+.toc h2{font-size:13pt;font-weight:900;margin-bottom:2mm}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:1.2mm}
+.toc li{display:flex;align-items:baseline;gap:2mm}
+.toc .c{color:var(--accent);font-weight:700;width:14mm;flex:none}
+.toc .fill{flex:1;border-bottom:1.5px dotted #b5bbc4;transform:translateY(-1.2mm)}
+.toc .p{font-family:var(--f-label);font-weight:700;width:8mm;text-align:right;flex:none}
 
-/* 三件事 */
-.three{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:1.25rem 1.25rem 1.1rem;margin-top:1.5rem}
-.three h2{font-size:1.15rem;font-weight:900;margin-bottom:.6rem}
-.three ol{margin:0;padding:0;list-style:none;display:grid;gap:.55rem;counter-reset:t}
-.three li{display:grid;grid-template-columns:2rem 1fr;align-items:start;counter-increment:t}
-.three li::before{content:counter(t);width:1.55rem;height:1.55rem;border-radius:50%;background:var(--accent);color:var(--accent-ink);font:700 .95rem/1.55rem var(--f-label);text-align:center;margin-top:.15rem}
+/* 章节：每章另起一页 */
+.chapter{break-before:page}
+.chapter > * + *{margin-top:4mm}
+.ch{font-size:9.5pt;letter-spacing:.18em;color:var(--accent);font-weight:700}
+.chapter h2{font-size:20pt;font-weight:900;line-height:1.3;margin-top:1mm}
+.chapter h3{font-size:13pt;font-weight:700}
+.lead2{font-size:12.5pt;font-weight:700}
+.ch,h2,h3{break-after:avoid}
+figure,.scene,.mode,.box,.tip,.warn,.first,tr,ol.steps li{break-inside:avoid}
 
-/* 目录 */
-.toc{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.6rem 0 0;padding:0;list-style:none}
-.toc a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--rule);border-radius:99px;padding:.15rem .8rem;font-size:.92rem;background:var(--card)}
-.toc a:hover{border-color:var(--accent);color:var(--accent)}
+/* 设备上印的字：粗体，不加框 */
+.key{font:700 1em/1 var(--f-label);letter-spacing:.04em;white-space:nowrap}
+.n{display:inline-block;width:1.5em;height:1.5em;border-radius:50%;background:var(--accent);color:#fff;font:700 .85em/1.5em var(--f-label);text-align:center;vertical-align:.05em}
+.dot{display:inline-block;width:.75em;height:.75em;border-radius:50%;vertical-align:.02em;margin:0 .12em}
+.dot.w{background:#fff;box-shadow:0 0 0 1.5px #8f96a0}
+.dot.r{background:var(--led-r)} .dot.g{background:var(--led-g)} .dot.y{background:var(--led-y)} .dot.o{background:var(--led-o)}
 
-/* 章节 */
-.chapter{margin-top:4.5rem;display:grid;gap:1.1rem}
-.ch{font-size:.85rem;letter-spacing:.18em;color:var(--muted);font-weight:500}
-.chapter h2{font-size:1.85rem;font-weight:900;line-height:1.3;margin-top:-.7rem}
-.chapter h3{font-size:1.2rem;font-weight:700;margin-top:1.4rem}
-.lead2{font-size:1.15rem;font-weight:500}
-ul.dots,ol.plain{margin:0;padding-left:1.25em;display:grid;gap:.35rem}
-ul.dots li::marker{color:var(--accent)}
-.muted{color:var(--muted)}
-.small{font-size:.9rem}
+/* 功能图 */
+figure{margin:0;display:grid;gap:1.5mm}
+.callout{display:block;width:100%;max-width:150mm;margin-inline:auto;height:auto}
+.callout .lead{stroke:var(--accent);stroke-width:5}
+.callout .tgt{fill:var(--accent);stroke:#fff;stroke-width:4}
+.callout .num{fill:var(--accent)}
+.callout .numt{fill:#fff;font:700 38px var(--f-label);text-anchor:middle}
+.callout .lbl{fill:var(--ink);font:700 42px var(--f-body)}
+.callout .hint{fill:var(--muted);font:500 36px var(--f-body)}
+.callout .toptext{fill:#ece8df;font:700 9px var(--f-hand)}
+figcaption{font-size:9.5pt;color:var(--muted);text-align:center}
+.keep{break-inside:avoid;display:grid;gap:3mm}
+section.chapter:not([id]) .callout{max-width:128mm}
+section.chapter:not([id]) .parts td{padding-top:1.4mm;padding-bottom:1.4mm}
 
-/* 设备上的字，做成小按键的样子 */
-.key{font:700 .82em/1 var(--f-label);letter-spacing:.06em;border:1.5px solid currentColor;border-radius:.3em;padding:.12em .42em .08em;white-space:nowrap;display:inline-block;vertical-align:.08em}
-.sym{font-weight:700;white-space:nowrap}
-/* 文字里的小灯 */
-.dot{display:inline-block;width:.72em;height:.72em;border-radius:50%;vertical-align:.02em;margin:0 .12em}
-.dot.w{background:#fff;box-shadow:0 0 0 1px var(--outline),0 0 6px 1px rgba(255,255,255,.9)}
-.dot.r{background:var(--led-r);box-shadow:0 0 6px 1px color-mix(in srgb,var(--led-r) 60%,transparent)}
-.dot.g{background:var(--led-g)} .dot.y{background:var(--led-y)} .dot.o{background:var(--led-o)}
-.dot.off{background:var(--led-off)}
-
-/* 图 */
-figure{margin:0;display:grid;gap:.5rem}
-.art svg{display:block;width:100%;height:auto;overflow:hidden}
-.fig-top{max-width:15rem}
-.mini{max-width:8rem;margin-inline:auto;width:100%}
-.fig-place{max-width:30rem}
-figcaption{font-size:.9rem;color:var(--muted)}
-.fig-s{max-width:24rem}
-.fig-m{max-width:32rem}
-.center{margin-inline:auto}
-.legend{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;counter-reset:l}
-.legend li{display:grid;grid-template-columns:2rem 1fr;align-items:start;counter-increment:l}
-.legend li::before{content:counter(l);width:1.45rem;height:1.45rem;border-radius:50%;background:var(--accent);color:var(--accent-ink);font:700 .9rem/1.45rem var(--f-label);text-align:center;margin-top:.2rem}
-.views{display:grid;gap:2.2rem}
-.view{display:grid;gap:.75rem}
+/* 编号说明表 */
+table.parts{width:100%;border-collapse:collapse}
+.parts td{text-align:left;vertical-align:top;padding:2mm 2.5mm;border-top:1px solid var(--rule)}
+.parts tr:last-child td{border-bottom:1px solid var(--rule)}
+.parts td:first-child{width:9mm;padding-right:0}
+.parts td:nth-child(2){width:31mm;font-weight:700;white-space:nowrap}
 
 /* 步骤 */
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:2.2rem;counter-reset:s}
-.step{display:grid;grid-template-columns:2.8rem minmax(0,1fr);gap:.4rem 1rem;counter-increment:s}
-.step::before{content:counter(s);grid-row:1 / span 3;width:2.4rem;height:2.4rem;border-radius:50%;border:2px solid var(--accent);color:var(--accent);font:700 1.35rem/2.15rem var(--f-label);text-align:center}
-.step h3{margin:0;font-size:1.25rem;line-height:2.4rem}
-.step .body{display:grid;gap:.8rem;min-width:0}
-.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:.8rem;max-width:34rem}
-.pair .to-arrow{font:700 1.6rem/1 var(--f-label);color:var(--accent)}
-.pair .art svg{height:7.5rem;width:auto;max-width:100%;margin-inline:auto}
-.pair.three-up{grid-template-columns:minmax(0,1.3fr) auto minmax(0,1fr) auto minmax(0,1fr);max-width:40rem}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:3.5mm;counter-reset:s}
+ol.steps li{display:grid;grid-template-columns:10mm minmax(0,1fr);gap:0 3mm;counter-increment:s}
+ol.steps li::before{content:counter(s);width:8mm;height:8mm;border-radius:50%;border:2px solid var(--accent);color:var(--accent);font:700 13pt/7.2mm var(--f-label);text-align:center}
+ol.steps b{display:block}
+ol.steps li.hot::before{background:var(--bad);border-color:var(--bad);color:#fff}
+ol.steps li.hot b{color:var(--bad)}
+ul.dots{margin:0;padding-left:1.2em;display:grid;gap:1.5mm}
+ul.dots li::marker{color:var(--accent)}
 
-/* 小提示 */
-.tip,.warn{border-radius:12px;padding:.85rem 1rem;display:grid;gap:.25rem}
-.tip{background:var(--tint)}
-.warn{background:var(--warn-tint)}
-.tip b:first-child{color:var(--accent)}
+/* 提示框、场景 */
+.tip,.warn,.box{border-radius:3mm;padding:3mm 4mm;display:grid;gap:1mm;align-content:start}
+.tip{background:var(--blue-tint)}
+.tip b:first-child{color:var(--blue)}
+.warn{border:2px solid var(--bad);background:#fdf1f0}
 .warn b:first-child{color:var(--bad)}
+.box{border:1px solid var(--rule)}
+.scene{border:1px solid var(--rule);border-left:5px solid var(--accent);border-radius:3mm;padding:3mm 4mm;display:grid;gap:1.5mm}
+.scene h3{margin:0;font-size:12.5pt}
+.scene .flow{display:grid;gap:1mm;margin:0;padding:0;list-style:none}
+.scene .flow li{position:relative;padding-left:6mm}
+.scene .flow li::before{content:"→";color:var(--accent);font-weight:700;position:absolute;left:0}
 
-/* 状态灯对照 */
-.lights{display:grid;gap:.9rem}
-.light-row{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1rem;align-items:center}
-.light-row .art{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:.35rem}
+/* 隐私：两颗灯对照 */
+.state{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3mm}
+.state .box{border-top:5px solid var(--good)}
+.state .box.off{border-top-color:var(--bad)}
+.state .box.dark{border-top-color:#2b2f36}
+.state .big{font-size:12.5pt;font-weight:900}
 
-/* 电平灯 */
-.meter-fig{max-width:34rem}
-.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr));gap:1.2rem}
-.trio figure{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:.8rem}
-.trio .tag{font-weight:700}
+/* 指向性 */
+.modes{display:grid;gap:3mm}
+.mode{display:grid;grid-template-columns:37mm minmax(0,1fr);gap:4mm;align-items:center;border:1px solid var(--rule);border-radius:3mm;padding:3mm 4mm}
+.mode h3{margin:0;font-size:13pt}
+.mode .pos{color:var(--muted);font-size:9.5pt}
+.polar{display:block;width:100%;height:auto}
+.polar .ring{fill:none;stroke:#c3c8cf;stroke-width:1.5;stroke-dasharray:5 5}
+.polar .pat{fill:rgba(31,95,168,.22);stroke:var(--blue);stroke-width:3}
+.polar .mic{fill:#2b2f36}
+.polar .who circle,.polar .who path{fill:#8a919b}
+.polar .who.me circle,.polar .who.me path{fill:var(--accent)}
+.polar .who text{font:700 30px var(--f-body);fill:var(--ink)}
 
-/* 摆放 */
-.ok{color:var(--good);font-weight:700}
-.no{color:var(--bad);font-weight:700}
-
-/* Windows 示意 */
-.win{border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--card);font-size:.85rem;line-height:1.5;max-width:34rem;box-shadow:0 8px 24px rgba(20,30,50,.08)}
-.win-bar{display:flex;justify-content:space-between;align-items:center;padding:.4rem .8rem;border-bottom:1px solid var(--rule);color:var(--muted)}
-.win-bar .ctl{letter-spacing:.6em;font-size:.75rem}
-.win-body{display:grid;grid-template-columns:8.5rem minmax(0,1fr)}
-.win-side{border-right:1px solid var(--rule);padding:.6rem .5rem;display:grid;gap:.2rem;align-content:start;color:var(--muted)}
-.win-side div{padding:.3rem .55rem;border-radius:6px}
-.win-side .on{background:var(--tint);color:var(--ink);font-weight:700}
-.win-main{padding:.8rem 1rem 1rem;display:grid;gap:.5rem;min-width:0}
-.crumb{font-weight:900;font-size:1.05rem}
-.sec{font-weight:700;margin-top:.3rem}
-.pick{display:flex;align-items:center;gap:.7rem;padding:.55rem .7rem;border:1px solid var(--rule);border-radius:8px}
-.pick.sel{border:2px solid var(--accent);padding:calc(.55rem - 1px) calc(.7rem - 1px)}
-.pick .radio{width:1rem;height:1rem;border-radius:50%;border:2px solid var(--muted);flex:none;display:grid;place-items:center}
-.pick.sel .radio{border-color:var(--accent)}
-.pick.sel .radio::after{content:"";width:.45rem;height:.45rem;border-radius:50%;background:var(--accent)}
-.pick .nm{display:grid;line-height:1.35;min-width:0}
-.pick .nm small{color:var(--muted)}
-.pick .badge{margin-left:auto;background:var(--accent);color:var(--accent-ink);border-radius:99px;padding:.05rem .6rem;font-size:.78rem;font-weight:700;white-space:nowrap}
-.vol{display:flex;align-items:center;gap:.7rem}
-.vol .track{flex:1;height:.3rem;border-radius:99px;background:var(--accent);position:relative}
-.vol .track::after{content:"";position:absolute;right:-.4rem;top:50%;width:.8rem;height:.8rem;border-radius:50%;background:var(--card);border:2px solid var(--accent);transform:translateY(-50%)}
-
-/* 问答 */
-.qa{display:grid;gap:0;border-top:1px solid var(--rule)}
-.qa-item{padding:1rem 0;border-bottom:1px solid var(--rule);display:grid;gap:.4rem}
-.qa-item h3{margin:0;font-size:1.08rem;display:flex;gap:.5rem;align-items:baseline}
-.qa-item h3 .n{font:700 .95rem var(--f-label);color:var(--accent);flex:none}
-
-.end{margin-top:4.5rem;padding-top:2rem;border-top:1px solid var(--rule);display:grid;gap:.5rem;justify-items:start}
-.end .to{font-size:2.4rem}
-
-/* SVG 里的颜色都从上面的变量来 */
-.d-shell{fill:var(--shell)} .d-low{fill:var(--shell-low)}
-.d-edge{fill:none;stroke:var(--outline);stroke-width:.3}
-.d-split{stroke:var(--outline);stroke-width:.25}
-.d-ink{fill:var(--shell-ink)} .d-inks{fill:none;stroke:var(--shell-ink)}
-.lbl{font-family:var(--f-label);font-weight:700;font-size:3.2px;fill:var(--shell-ink)}
-.hand{font-family:var(--f-hand);font-weight:700;font-size:10px;fill:var(--shell-ink)}
-.d-win{fill:var(--win)} .led-off{fill:var(--led-off)}
-.led-g{fill:var(--led-g)} .led-y{fill:var(--led-y)} .led-o{fill:var(--led-o)} .led-r{fill:var(--led-r)} .led-w{fill:var(--led-w)}
-.glow-g{fill:url(#glow-g)} .glow-y{fill:url(#glow-y)} .glow-o{fill:url(#glow-o)} .glow-r{fill:url(#glow-r)} .glow-w{fill:url(#glow-w)}
-.knob{fill:#2a2e34} .knob-ring{fill:none;stroke:#555b64;stroke-width:.45;stroke-dasharray:.45 .45} .knob-top{fill:#343941}
-.knob-mark{stroke:#f2f2f2;stroke-width:.7;stroke-linecap:round}
-.hole{fill:#30343b} .btn{fill:#1c1f24} .btn-hi{fill:#4b5058}
-.pocket{fill:#cfd3d8} .slot{fill:#33373e} .lever{fill:#121417}
-.usbc{fill:#a9afb7} .usbc-t{fill:#2b2f35} .pin{fill:#1e2125}
-.gn-top{fill:var(--metal)}
-.mk-c{fill:var(--accent)} .mk-t{fill:var(--accent-ink);font-family:var(--f-label);font-weight:700;font-size:3.4px}
-.lead{stroke:var(--accent);stroke-width:.3}
-.hl{fill:none;stroke:var(--accent);stroke-width:.6;stroke-dasharray:1.2 .8}
-.hl-arrow{fill:none;stroke:var(--accent);stroke-width:.7;stroke-linecap:round;stroke-linejoin:round}
-.tv-t{font-family:var(--f-body);font-weight:500;font-size:4.4px;fill:var(--muted)}
-.cable{fill:none;stroke:var(--metal);stroke-width:3;stroke-linecap:round}
-.plug{fill:var(--metal)}
-.sc-desk{fill:var(--rule)}
-.sc-edge{fill:none;stroke:var(--outline);stroke-width:1.1}
-.p-skin{fill:var(--skin)} .p-hair{fill:var(--hair)} .p-body{fill:var(--hoodie)}
-.p-eye{fill:#2b2220} .p-line{fill:none;stroke:#2b2220;stroke-width:2.6;stroke-linecap:round}
-.gn{fill:none;stroke:var(--metal);stroke-width:10;stroke-linecap:round}
-.gn-rib{fill:none;stroke:var(--metal-hi);stroke-width:10;stroke-dasharray:1.3 2.7}
-.m-shell{fill:var(--shell);stroke:var(--outline);stroke-width:1.2}
-.m-foam{fill:var(--foam)}
-.wave{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round}
-.dist{fill:none;stroke:var(--accent);stroke-width:2}
-.dist-t{fill:var(--accent);font-family:var(--f-body);font-weight:700;font-size:14px}
-.arr-fill{fill:var(--accent)}
-.smk-c{fill:var(--accent)} .smk-t{fill:var(--accent-ink);font-family:var(--f-label);font-weight:700;font-size:14px}
-.slead{stroke:var(--accent);stroke-width:1.4}
-.zone-g{stroke:var(--led-g)} .zone-y{stroke:var(--led-y)} .zone-o{stroke:var(--led-o)} .zone-r{stroke:var(--led-r)}
-.zone-g,.zone-y,.zone-o,.zone-r{fill:none;stroke-width:1.2;stroke-linecap:round}
-.zt{font-family:var(--f-body);font-weight:500;font-size:4.4px;fill:var(--ink)}
-.pz{fill:var(--accent);fill-opacity:.16;stroke:var(--accent);stroke-width:1.3}
-.ptxt{font-family:var(--f-body);font-weight:500;font-size:7px;fill:var(--muted)}
-.obj{fill:var(--card);stroke:var(--muted);stroke-width:1}
-.obj-d{fill:var(--muted)}
-.ear{fill:var(--accent);stroke:var(--card);stroke-width:1.5}
-
-@media (max-width:560px){
-  body{font-size:16px}
-  .pair,.pair.three-up{grid-template-columns:minmax(0,1fr)}
-  .pair .to-arrow{transform:rotate(90deg);justify-self:center}
-  .win-body{grid-template-columns:minmax(0,1fr)}
-  .win-side{display:none}
-  .light-row{grid-template-columns:6rem minmax(0,1fr)}
-  .step{grid-template-columns:2.4rem minmax(0,1fr);gap:.4rem .7rem}
-  .step::before{width:2.1rem;height:2.1rem;line-height:1.85rem;font-size:1.2rem}
-}
-@media print{
-  :root,:root:not([data-theme="light"]),:root[data-theme="dark"]{
-    --paper:#ffffff; --card:#ffffff; --ink:#1b1f26; --muted:#59616e; --rule:#d9dde3;
-    --accent:#1f3a5f; --accent-ink:#ffffff; --tint:#eef2f7; --warn-tint:#fbeceb;
-    --good:#1d7f47; --bad:#b8382d; --shell:#f3f3f1; --shell-low:#7b838f; --outline:#8f96a0;
-    --win:#2a2e35; --led-off:#464c56; --metal:#3d424a; --metal-hi:#6d747e; --foam:#2c3037; --hoodie:#1f3a5f;
-    color-scheme:light;
-  }
-  @page{size:A4;margin:14mm 16mm}
-  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  body{font-size:12pt;line-height:1.7}
-  .wrap{max-width:none;padding:0}
-  /* 打印时章节用普通的块排版：Chrome 在 grid 里不太遵守“别在这里分页” */
-  .chapter{break-before:page;margin-top:0;display:block}
-  .chapter > * + *{margin-top:4.5mm}
-  .chapter h2{margin-top:1mm}
-  .ch,h2,h3,.lead2{break-after:avoid}
-  ul.dots,ol.plain{break-inside:avoid}
-  figure,.pair,.trio{break-after:avoid}
-  .chapter > .fig-top{break-after:auto}
-  figure,.step,.qa-item,.light-row,.tip,.warn,.three,.view,.trio,.pair,.legend{break-inside:avoid}
-  .toc{display:none}
-  /* 纸上的图比屏幕上小一号，字大一号 */
-  figure{max-width:118mm}
-  .hero{max-width:150mm}
-  .trio figure,figure:has(.win){max-width:none}
-  .chapter > .fig-top{max-width:58mm}
-  .step .fig-top{max-width:48mm}
-  .fig-s{max-width:52mm}
-  .fig-m{max-width:100mm}
-  .fig-place{max-width:105mm}
-  .steps{display:block}
-  .step + .step{margin-top:6mm}
-  .win{zoom:.8}
-  /* 第 5 步：字在左、图在右，好和第 4 步排在同一页 */
-  .step:last-child .body{grid-template-columns:minmax(0,1fr) 52mm;align-items:start}
-  .pair .art svg{height:6.2rem}
-  p:has(+ .trio),p:has(+ figure){break-after:avoid}
-  /* 底座四面：正面和后面并排，右侧单独一行 */
-  .views{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7mm 8mm}
-  .views .view:nth-child(1){grid-area:1 / 1}
-  .views .view:nth-child(3){grid-area:1 / 2}
-  .views .view:nth-child(2){grid-area:2 / 1 / 3 / 3}
-  .views figure{max-width:70mm}
-  .views .view:nth-child(2) figure{max-width:92mm}
-  /* 问答排两栏（不用 columns：Chrome 打印多栏会把整页缩小） */
-  .qa{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:9mm;border-top:0}
-  .qa-item{padding:3mm 0;align-content:start}
-  /* 番外接在第 8 章后面，不另起一页 */
-  #secret{break-before:auto;margin-top:14mm}
-  .end{margin-top:10mm;padding-top:6mm;break-inside:avoid}
-}
+/* 灯的对照表、问题 */
+table.plain{width:100%;border-collapse:collapse}
+.plain th,.plain td{text-align:left;vertical-align:top;padding:1.3mm 2mm;border-top:1px solid var(--rule)}
+.plain th{font-size:9.5pt;color:var(--muted);font-weight:500;border-top:0}
+.plain td:first-child{width:38%;font-weight:700}
+.faq{display:grid;gap:3mm}
+.faq .q{font-weight:700}
+.art{display:block;height:auto;flex:none}
+.art .t-s{font:500 22px var(--f-body);fill:#5b636f}
+.art .t-m{font:700 24px var(--f-body);fill:var(--ink)}
+.art .t-dev{font:700 28px var(--f-label);fill:#ece8df;letter-spacing:.06em}
+.art .t-dev-s{font:700 22px var(--f-label);fill:#ece8df}
+.art .t-acc{font:700 26px var(--f-body);fill:var(--accent)}
+.art .t-ui{font:500 24px var(--f-body);fill:var(--ink)}
+.art .t-ui-s{font:500 20px var(--f-body);fill:#5b636f}
+.art .t-ui-b{font:700 26px var(--f-body);fill:var(--ink)}
+.art .t-dk{font:700 24px var(--f-body);fill:#f2f3f5}
+.art .t-dk-s{font:500 19px var(--f-body);fill:#a3a6ad}
+.art .t-tag{font:700 22px var(--f-body);fill:#fff}
+.strip{display:flex;align-items:center;gap:2.5mm;flex-wrap:wrap;margin-top:2mm}
+.sarr{color:var(--accent);font:700 15pt/1 var(--f-label)}
+.lbl2{font-size:9.5pt;color:var(--muted)}
+.place{display:grid;grid-template-columns:repeat(2,1fr);gap:10mm;max-width:130mm;margin-inline:auto}
+.place .art{width:100% !important}
+.mock{display:flex;justify-content:center}
+.pcrow{display:grid;grid-template-columns:minmax(0,1fr) 72mm;gap:5mm;align-items:start;break-inside:avoid}
+.pcrow h3{margin-bottom:1.5mm}
+.pcrow p + p{margin-top:1.8mm}
+.faq .box.ic{grid-template-columns:24mm 1fr;align-items:center;gap:4mm}
+.faq .box.ic .art{margin-inline:auto}
+.plain td .art{margin-bottom:1.5mm}
+.posrow{display:flex;align-items:center;gap:3mm;margin:1mm 0}
+.state .box .art{margin-bottom:1mm}
+.endnote{margin-top:10mm;text-align:center;color:var(--muted)}
+.endnote .to{margin:0 auto 2mm;transform:rotate(-3deg);transform-origin:center}
+.endnote .link{margin-top:5mm;font-size:10pt;line-height:1.6}
+.endnote .link b{font-family:var(--f-label);font-size:11pt;color:var(--ink);letter-spacing:.02em}
 </style>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <radialGradient id="glow-g"><stop offset="0" style="stop-color:var(--led-g);stop-opacity:.7"/><stop offset="1" style="stop-color:var(--led-g);stop-opacity:0"/></radialGradient>
-    <radialGradient id="glow-y"><stop offset="0" style="stop-color:var(--led-y);stop-opacity:.7"/><stop offset="1" style="stop-color:var(--led-y);stop-opacity:0"/></radialGradient>
-    <radialGradient id="glow-o"><stop offset="0" style="stop-color:var(--led-o);stop-opacity:.7"/><stop offset="1" style="stop-color:var(--led-o);stop-opacity:0"/></radialGradient>
-    <radialGradient id="glow-r"><stop offset="0" style="stop-color:var(--led-r);stop-opacity:.75"/><stop offset="1" style="stop-color:var(--led-r);stop-opacity:0"/></radialGradient>
-    <radialGradient id="glow-w"><stop offset="0" style="stop-color:#ffffff;stop-opacity:.85"/><stop offset="1" style="stop-color:#ffffff;stop-opacity:0"/></radialGradient>
-    <linearGradient id="shade" x1="0" x2="1" y1="0" y2="0">
-      <stop offset="0" stop-color="#000" stop-opacity=".13"/><stop offset=".05" stop-color="#000" stop-opacity="0"/>
-      <stop offset=".95" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".13"/>
-    </linearGradient>
-    <pattern id="foamTex" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".6" fill="#ffffff" fill-opacity=".12"/><circle cx="2.6" cy="2.4" r=".45" fill="#ffffff" fill-opacity=".08"/></pattern>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="arr-fill" d="M0,0 L10,5 L0,10 z"/></marker>
-  </defs>
-</svg>
-
-<main class="wrap">
+</head>
+<body>
+<main>
 
 <header class="cover">
+  
   <h1>USB Gaming Mic</h1>
   <p class="sub">使用说明书</p>
-  <p class="lead">这是一支 USB-C 鹅颈麦克风，插上电脑就能用。打游戏、和朋友语音、录视频都可以。不用懂任何音频知识，跟着这几页做就会用。</p>
-  <figure class="hero">
-    <div class="art" data-fig="scene" data-o='{"base":true,"waves":true}' role="img" aria-label="一个人坐在桌前，桌上的麦克风底座伸出鹅颈，麦克风头的海绵对着嘴"></div>
-  </figure>
+  <p class="lead">一支插上电脑就能用的 USB-C 鹅颈麦克风。打游戏、开黑语音、上网课、录视频都可以，不用装任何软件。</p>
+
+  <div class="first">
+    <p class="t">每次开机，麦克风都是静音的</p>
+    <p>打开电源以后红灯 <span class="dot r"></span> 亮，这时候别人听不到你。一定要<b>按一下 <span class="key">MUTE</span></b>，等灯变成白色 <span class="nw"><span class="dot w"></span>，</span>才会有声音。</p>
+    <div class="seq"><p class="s">① 打开 <span class="key">POWER</span></p><span class="arr">→</span><p class="s">② <span class="dot r"></span> 红灯亮<br>还是静音</p><span class="arr">→</span><p class="s hot">③ 按一下 <span class="key">MUTE</span></p><span class="arr">→</span><p class="s">④ <span class="dot w"></span> 白灯亮<br>有声音了</p></div>
+  </div>
+
+  <div class="toc">
+    <h2>目录</h2>
+    <ol>
+      <li><span class="c">第 1 章</span><span>认识你的麦克风</span><span class="fill"></span><span class="p">2</span></li>
+      <li><span class="c">第 2 章</span><span>第一次使用</span><span class="fill"></span><span class="p">4</span></li>
+      <li><span class="c">第 3 章</span><span>看懂灯</span><span class="fill"></span><span class="p">6</span></li>
+      <li><span class="c">第 4 章</span><span>隐私保护</span><span class="fill"></span><span class="p">7</span></li>
+      <li><span class="c">第 5 章</span><span>指向性：MODE 拨杆怎么选</span><span class="fill"></span><span class="p">8</span></li>
+      <li><span class="c">第 6 章</span><span>生活中的用法</span><span class="fill"></span><span class="p">9</span></li>
+      <li><span class="c">第 7 章</span><span>电脑上的设置</span><span class="fill"></span><span class="p">11</span></li>
+      <li><span class="c">第 8 章</span><span>出问题怎么办</span><span class="fill"></span><span class="p">12</span></li>
+    </ol>
+  </div>
 </header>
 
-<section class="three" aria-labelledby="three-h">
-  <h2 id="three-h">先记住这三件事</h2>
-  <ol>
-    <li><span><span class="dot w"></span>白灯亮：别人能听到你。<span class="dot r"></span>红灯亮：别人听不到你。</span></li>
-    <li><span>海绵那头对着嘴，离一个拳头远。</span></li>
-    <li><span>说话的时候，让电平灯跳到<span class="dot y"></span>黄色。</span></li>
-  </ol>
-</section>
-
-<nav aria-label="目录">
-  <ul class="toc">
-    <li><a href="#parts">认识它</a></li>
-    <li><a href="#start">第一次用</a></li>
-    <li><a href="#place">怎么摆</a></li>
-    <li><a href="#lights">看懂灯</a></li>
-    <li><a href="#controls">按键</a></li>
-    <li><a href="#computer">电脑设置</a></li>
-    <li><a href="#help">出问题怎么办</a></li>
-    <li><a href="#care">爱护它</a></li>
-    <li><a href="#secret">小秘密</a></li>
-  </ul>
-</nav>
-
-<!-- 第 1 章 -->
 <section class="chapter" id="parts">
   <p class="ch">第 1 章</p>
   <h2>认识你的麦克风</h2>
-  <p>它由三部分组成：麦克风头、鹅颈和底座。</p>
+  <p>麦克风分三部分：套着海绵的<b>麦克风头</b>、可以随便弯的<b>鹅颈</b>，还有放在桌上的<b>底座</b>。灯、按键和接口都在底座上，下面两张图把它们都标了出来。</p>
   <figure>
-    <div class="art" data-fig="scene" data-o='{"base":true,"markers":true}' role="img" aria-label="麦克风的各部分：1 海绵头，2 麦克风头，3 鹅颈，4 底座"></div>
+    <svg class="callout" viewBox="0 0 1900 1170" role="img" aria-label="底座正面和右侧，标出 1 到 7 号">
+<image href="../图片/底座_正面右侧.png" x="300" y="40" width="1212" height="1087"/>
+
+<line class="lead" x1="912" y1="402" x2="1084" y2="110"/>
+<circle class="tgt" cx="912" cy="402" r="11"/>
+<circle class="num" cx="1084" cy="110" r="34"/>
+<text class="numt" x="1084" y="123">1</text>
+<text class="lbl" x="1132" y="125">鹅颈插口</text>
+<line class="lead" x1="452" y1="618" x2="236" y2="455"/>
+<circle class="tgt" cx="452" cy="618" r="11"/>
+<circle class="num" cx="236" cy="455" r="34"/>
+<text class="numt" x="236" y="468">2</text>
+<text class="lbl" x="188" y="470" text-anchor="end">状态灯</text>
+<line class="lead" x1="618" y1="708" x2="236" y2="935"/>
+<circle class="tgt" cx="618" cy="708" r="11"/>
+<circle class="num" cx="236" cy="935" r="34"/>
+<text class="numt" x="236" y="948">3</text>
+<text class="lbl" x="188" y="950" text-anchor="end">电平灯</text>
+<line class="lead" x1="1095" y1="862" x2="1559" y2="1030"/>
+<circle class="tgt" cx="1095" cy="862" r="11"/>
+<circle class="num" cx="1559" cy="1030" r="34"/>
+<text class="numt" x="1559" y="1043">4</text>
+<text class="lbl" x="1607" y="1045">GAIN 旋钮</text>
+<line class="lead" x1="1126" y1="756" x2="1559" y2="850"/>
+<circle class="tgt" cx="1126" cy="756" r="11"/>
+<circle class="num" cx="1559" cy="850" r="34"/>
+<text class="numt" x="1559" y="863">5</text>
+<text class="lbl" x="1607" y="865">DENOISE 键</text>
+<line class="lead" x1="1236" y1="700" x2="1559" y2="700"/>
+<circle class="tgt" cx="1236" cy="700" r="11"/>
+<circle class="num" cx="1559" cy="700" r="34"/>
+<text class="numt" x="1559" y="713">6</text>
+<text class="lbl" x="1607" y="715">MUTE 键</text>
+<line class="lead" x1="1348" y1="623" x2="1559" y2="560"/>
+<circle class="tgt" cx="1348" cy="623" r="11"/>
+<circle class="num" cx="1559" cy="560" r="34"/>
+<text class="numt" x="1559" y="573">7</text>
+<text class="lbl" x="1607" y="575">MODE 拨杆</text>
+</svg>
+    <figcaption>图 1　底座的正面（有灯的一面）和右侧。</figcaption>
   </figure>
-  <ol class="legend">
-    <li><span><b>海绵头</b>：说话要对着这里。里面藏着两只很小的“耳朵”。</span></li>
-    <li><span><b>麦克风头</b>：海绵后面的这一截。</span></li>
-    <li><span><b>鹅颈</b>：可以弯，用来调麦克风的位置。</span></li>
-    <li><span><b>底座</b>：灯、按键和插口都在底座上。</span></li>
-  </ol>
+  <table class="parts">
+    <tr><td><span class="n">1</span></td><td>鹅颈插口</td><td>鹅颈从这里拧进底座，麦克风头装在鹅颈的另一头。</td></tr>
+    <tr><td><span class="n">2</span></td><td>状态灯</td><td>三颗灯：左边白灯亮 = 正在收音；中间红灯亮 = 已经静音；右边白灯亮 = 降噪开着。灯下面印着对应的小图案。</td></tr>
+    <tr><td><span class="n">3</span></td><td>电平灯</td><td>12 颗灯，显示你的声音有多大：<span class="dot g"></span>绿、<span class="dot y"></span>黄、<span class="dot o"></span>橙、<span class="dot r"></span>红，越往右越响。正常说话时跳到黄色最好。</td></tr>
+    <tr><td><span class="n">4</span></td><td><span class="key">GAIN</span> 旋钮</td><td>调麦克风的音量。顺着箭头拧，声音变大；往回拧，声音变小。</td></tr>
+    <tr><td><span class="n">5</span></td><td><span class="key">DENOISE</span> 键</td><td>降噪。按一下打开，你不说话时的键盘声、风扇声会被压小；再按一下关掉。</td></tr>
+    <tr><td><span class="n">6</span></td><td><span class="key">MUTE</span> 键</td><td>静音。按一下静音（红灯亮），再按一下开麦（白灯亮）。开机时是静音的，要先按一下。</td></tr>
+    <tr><td><span class="n">7</span></td><td><span class="key">MODE</span> 拨杆</td><td>选麦克风“听”哪个方向：往前是全指向，中间是心形，往后是超心形。怎么选看第 5 章。</td></tr>
+  </table>
+</section>
 
-  <h3>底座的四面</h3>
-  <p>摆的时候，让有灯的那一面朝着你。这样按键在你右手边，线插在后面。</p>
-  <figure class="fig-top">
-    <div class="art" data-fig="top" role="img" aria-label="从上往下看底座：下边是正面，有灯；右边是旋钮和按键；上边是后面，有电源和插口；中间是鹅颈"></div>
-    <figcaption>从上往下看。</figcaption>
+<section class="chapter">
+  <figure>
+    <svg class="callout" viewBox="0 0 1900 1170" role="img" aria-label="底座背面，标出 8 到 10 号">
+<image href="../图片/底座_背面右侧.png" x="300" y="40" width="1212" height="1087"/>
+
+<line class="lead" x1="1135" y1="855" x2="1559" y2="1000"/>
+<circle class="tgt" cx="1135" cy="855" r="11"/>
+<circle class="num" cx="1559" cy="1000" r="34"/>
+<text class="numt" x="1559" y="1013">8</text>
+<text class="lbl" x="1607" y="1015">POWER 开关</text>
+<line class="lead" x1="1242" y1="808" x2="1559" y2="820"/>
+<circle class="tgt" cx="1242" cy="808" r="11"/>
+<circle class="num" cx="1559" cy="820" r="34"/>
+<text class="numt" x="1559" y="833">9</text>
+<text class="lbl" x="1607" y="835">USB-C 接口</text>
+<line class="lead" x1="1312" y1="782" x2="1559" y2="640"/>
+<circle class="tgt" cx="1312" cy="782" r="11"/>
+<circle class="num" cx="1559" cy="640" r="34"/>
+<text class="numt" x="1559" y="653">10</text>
+<text class="lbl" x="1607" y="655">BOOT 小孔</text>
+</svg>
+    <figcaption>图 2　底座的背面。右侧的旋钮和按键见图 1。</figcaption>
   </figure>
-
-  <div class="views">
-    <div class="view">
-      <h3>正面：灯</h3>
-      <figure class="fig-m">
-        <div class="art" data-fig="front" data-o='{"markers":true,"status":"white","nr":true,"meter":7,"hold":9}' role="img" aria-label="底座正面：左边 1 是三颗状态灯，右边 2 是 12 颗电平灯"></div>
-      </figure>
-      <ol class="legend">
-        <li><span><b>三颗状态灯</b>：告诉你现在是开麦还是闭麦，降噪有没有打开。</span></li>
-        <li><span><b>电平灯</b>：一共 12 颗，告诉你声音有多大。</span></li>
-      </ol>
-      <p>灯下面印着小图案。麦克风是“收音”，麦克风加一道斜线是“闭麦”，一段从乱到平的波浪是“降噪”。右边的长三角越往右越粗，意思是越往右声音越大。</p>
-    </div>
-
-    <div class="view">
-      <h3>右侧：旋钮和按键</h3>
-      <figure>
-        <div class="art" data-fig="right" data-o='{"markers":true}' role="img" aria-label="底座右侧，从前往后：1 GAIN 旋钮，2 DENOISE 键，3 MUTE 键，4 MODE 拨杆"></div>
-        <figcaption>左边是前面（有灯的那面）。</figcaption>
-      </figure>
-      <ol class="legend">
-        <li><span><span class="key">GAIN</span> 旋钮：调声音大小。</span></li>
-        <li><span><span class="key">DENOISE</span> 键：降噪，压掉你不说话时的杂音。</span></li>
-        <li><span><span class="key">MUTE</span> 键：闭麦和开麦。</span></li>
-        <li><span><span class="key">MODE</span> 拨杆：选麦克风听哪个方向。</span></li>
-      </ol>
-    </div>
-
-    <div class="view">
-      <h3>后面：电源和插口</h3>
-      <figure class="fig-m">
-        <div class="art" data-fig="back" data-o='{"markers":true}' role="img" aria-label="底座后面：1 POWER 电源开关，2 USB-C 插口，3 小针孔"></div>
-      </figure>
-      <ol class="legend">
-        <li><span><span class="key">POWER</span> 开关：拨到实心圆点 <span class="sym">●</span> 是开，拨到空心圈 <span class="sym">○</span> 是关。</span></li>
-        <li><span><b>USB-C 插口</b>：用线连电脑。</span></li>
-        <li><span><b>小针孔</b>：给做麦克风的人更新程序用的，不要用东西捅它。</span></li>
-      </ol>
-    </div>
+  <table class="parts">
+    <tr><td><span class="n">8</span></td><td><span class="key">POWER</span> 开关</td><td>电源。拨到实心圆点 ● 是开，拨到空心圈 ○ 是关。</td></tr>
+    <tr><td><span class="n">9</span></td><td>USB-C 接口</td><td>用 USB-C 线连电脑。供电和传声音都靠这一根线。</td></tr>
+    <tr><td><span class="n">10</span></td><td>BOOT 小孔</td><td>更新麦克风程序时才用，平时不用管。不要用东西捅它。</td></tr>
+  </table>
+  <div class="keep">
+  <figure>
+    <svg class="callout head" viewBox="0 0 1900 760" role="img" aria-label="麦克风头示意图，标出 11 到 15 号"><defs><pattern id="foamdots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.4" fill="#8d939c"/><circle cx="12" cy="12" r="2.4" fill="#8d939c"/></pattern><linearGradient id="hous" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4e56"/><stop offset=".45" stop-color="#2a2d33"/><stop offset="1" stop-color="#1c1e22"/></linearGradient><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b636f"/></marker></defs><path d="M1040,330 C1250,330 1380,420 1450,720" fill="none" stroke="#2c3036" stroke-width="72" stroke-linecap="round"/><path d="M1040,330 C1250,330 1380,420 1450,720" fill="none" stroke="#545a63" stroke-width="72" stroke-dasharray="5 15"/><rect x="740" y="196" width="320" height="268" rx="34" fill="url(#hous)" stroke="#15171a" stroke-width="3"/><rect x="740" y="196" width="22" height="268" fill="#3d4148"/><path d="M770,182 H418 A148,148 0 0 0 418,478 H770 Z" fill="#d9dce0"/><path d="M770,182 H418 A148,148 0 0 0 418,478 H770 Z" fill="url(#foamdots)" opacity=".55"/><path d="M770,182 H418 A148,148 0 0 0 418,478 H770 Z" fill="none" stroke="#7d848e" stroke-width="4"/><path d="M770,280 H350 A50,50 0 0 0 350,380 H770 Z" fill="#2f7d4f" stroke="#1d5435" stroke-width="3"/><rect x="560" y="316" width="34" height="28" rx="3" fill="#1d1f23"/><rect x="333" y="314" width="44" height="32" rx="4" fill="#d3d7dd" stroke="#8a919b" stroke-width="3"/><circle cx="355" cy="330" r="6" fill="#6b727c"/><rect x="433" y="314" width="44" height="32" rx="4" fill="#d3d7dd" stroke="#8a919b" stroke-width="3"/><circle cx="455" cy="330" r="6" fill="#6b727c"/><line x1="245" y1="330" x2="60" y2="330" stroke="#5b636f" stroke-width="5" marker-end="url(#arr)" marker-start="url(#arr)"/><text class="hint" x="152" y="300" text-anchor="middle">对着嘴</text><text class="hint" x="152" y="388" text-anchor="middle">约 10 厘米</text><line class="lead" x1="600" y1="182" x2="594" y2="66"/><circle class="tgt" cx="600" cy="182" r="11"/><circle class="num" cx="594" cy="66" r="34"/><text class="numt" x="594" y="79">11</text><text class="lbl" x="642" y="81">海绵套</text><line class="lead" x1="355" y1="330" x2="284" y2="655"/><circle class="tgt" cx="355" cy="330" r="11"/><circle class="num" cx="284" cy="655" r="34"/><text class="numt" x="284" y="668">12</text><text class="lbl" x="332" y="670">前耳朵</text><line class="lead" x1="455" y1="330" x2="554" y2="655"/><circle class="tgt" cx="455" cy="330" r="11"/><circle class="num" cx="554" cy="655" r="34"/><text class="numt" x="554" y="668">13</text><text class="lbl" x="602" y="670">后耳朵</text><line class="lead" x1="910" y1="196" x2="934" y2="66"/><circle class="tgt" cx="910" cy="196" r="11"/><circle class="num" cx="934" cy="66" r="34"/><text class="numt" x="934" y="79">14</text><text class="lbl" x="982" y="81">麦克风头外壳</text><line class="lead" x1="1300" y1="410" x2="1594" y2="320"/><circle class="tgt" cx="1300" cy="410" r="11"/><circle class="num" cx="1594" cy="320" r="34"/><text class="numt" x="1594" y="333">15</text><text class="lbl" x="1642" y="335">鹅颈</text></svg>
+    <figcaption>图 3　麦克风头（示意图，从上往下看；海绵画成看得见里面的样子）。</figcaption>
+  </figure>
+  <table class="parts">
+    <tr><td><span class="n">11</span></td><td>海绵套</td><td>挡住说话时喷出来的气（说“p”“b”时的噗噗声）和风声。用的时候让海绵这头对着嘴。</td></tr>
+    <tr><td><span class="n">12</span></td><td>前耳朵</td><td>靠前的那颗麦克风，藏在海绵里，离最前端大约半厘米。</td></tr>
+    <tr><td><span class="n">13</span></td><td>后耳朵</td><td>在前耳朵后面 1 厘米。两只耳朵一起分辨声音是从前面还是后面来的（第 5 章）。</td></tr>
+    <tr><td><span class="n">14</span></td><td>麦克风头外壳</td><td>夹住里面的电路板，后面连着鹅颈。别转圈拧它。</td></tr>
+    <tr><td><span class="n">15</span></td><td>鹅颈</td><td>可以随便弯，用来把麦克风头摆到嘴前面。</td></tr>
+  </table>
   </div>
 </section>
 
-<!-- 第 2 章 -->
 <section class="chapter" id="start">
   <p class="ch">第 2 章</p>
   <h2>第一次使用</h2>
-  <p>跟着做，5 步就好。</p>
   <ol class="steps">
-    <li class="step">
-      <h3>插上线</h3>
-      <div class="body">
-        <p>把线的 USB-C 头插进底座后面的插口，另一头插电脑。</p>
-        <figure class="fig-top">
-          <div class="art" data-fig="top" data-o='{"cable":true}' role="img" aria-label="从上往下看，线插在底座后面的插口上，另一头接电脑"></div>
-        </figure>
-        <div class="tip"><b>小提示</b><span>电脑上的口是长方形的？那就用一头 USB-C、一头长方形（USB-A）的线。不用装任何软件。</span></div>
-      </div>
-    </li>
-    <li class="step">
-      <h3>打开电源</h3>
-      <div class="body">
-        <p>把后面的 <span class="key">POWER</span> 拨杆拨到实心圆点 <span class="sym">●</span> 那一边。</p>
-        <div class="pair">
-          <div class="art" data-fig="back" data-o='{"power":"on","push":true,"vb":"12.4 13.2 13.3 22"}' role="img" aria-label="POWER 拨杆拨向实心圆点"></div>
-          <span class="to-arrow" aria-hidden="true">→</span>
-          <div class="art" data-fig="front" data-o='{"status":"red","crop":"status"}' role="img" aria-label="状态灯里中间的红灯亮了"></div>
-        </div>
-        <p>这时红灯 <span class="dot r"></span> 会亮。红灯的意思是“闭麦”：麦克风还没开始听，别人听不到你。每次打开电源都是这样，很正常。</p>
-      </div>
-    </li>
-    <li class="step">
-      <h3>按一下 MUTE</h3>
-      <div class="body">
-        <p>按一下右侧的 <span class="key">MUTE</span> 键。红灯灭了，白色的麦克风灯 <span class="dot w"></span> 亮了，就是开麦了。</p>
-        <div class="pair">
-          <div class="art" data-fig="right" data-o='{"hl":"mute","vb":"33 12.6 30 14.8"}' role="img" aria-label="右侧的 MUTE 键被圈出来"></div>
-          <span class="to-arrow" aria-hidden="true">→</span>
-          <div class="art" data-fig="front" data-o='{"status":"white","crop":"status"}' role="img" aria-label="状态灯里左边的白灯亮了"></div>
-        </div>
-      </div>
-    </li>
-    <li class="step">
-      <h3>在电脑上选它</h3>
-      <div class="body">
-        <p>Windows 会自己认出它，名字叫“麦克风 (USB Gaming Mic)”。</p>
-        <ol class="plain">
-          <li>用鼠标右键点屏幕右下角的小喇叭，选“声音设置”。</li>
-          <li>往下找到“输入”。</li>
-          <li>点一下“麦克风 · USB Gaming Mic”，选中它。</li>
-          <li>把下面的音量拉到 100。</li>
-        </ol>
-        <figure>
-          <div class="win" role="img" aria-label="示意图：Windows 声音设置的输入部分，选中了麦克风 USB Gaming Mic，音量 100">
-            <div class="win-bar"><span>设置</span><span class="ctl" aria-hidden="true">— ▢ ✕</span></div>
-            <div class="win-body">
-              <div class="win-side"><div class="on">系统</div><div>蓝牙和其他设备</div><div>隐私和安全性</div></div>
-              <div class="win-main">
-                <div class="crumb">系统 › 声音</div>
-                <div class="sec">输入</div>
-                <div class="pick sel"><span class="radio"></span><span class="nm"><b>麦克风</b><small>USB Gaming Mic</small></span><span class="badge">选这个</span></div>
-                <div class="pick"><span class="radio"></span><span class="nm"><b>麦克风阵列</b><small>电脑自带的</small></span></div>
-                <div class="vol"><span>音量</span><span class="track"></span><span>&nbsp;&nbsp;100</span></div>
-              </div>
-            </div>
-          </div>
-          <figcaption>示意图。你电脑上的样子可能稍有不同，找到“输入”和 USB Gaming Mic 就对了。</figcaption>
-        </figure>
-        <p class="muted small">Discord、游戏里怎么选，看第 6 章。</p>
-      </div>
-    </li>
-    <li class="step">
-      <h3>说句话试试</h3>
-      <div class="body">
-        <p>对着海绵头正常说话，看电平灯。跳到黄色 <span class="dot y"></span> 就调好了。只亮绿色，就把 <span class="key">GAIN</span> 旋钮往箭头方向拧一点。</p>
-        <figure class="fig-m">
-          <div class="art" data-fig="front" data-o='{"status":"white","meter":8,"hold":9}' role="img" aria-label="白灯亮，电平灯亮到黄色"></div>
-          <figcaption>像这样，说话时跳到黄色就刚好。</figcaption>
-        </figure>
-      </div>
-    </li>
+    <li><div><b>插上线</b>USB-C 那头插进底座背面的接口 <span class="n">9</span>，另一头插电脑。电脑上的口是长方形的，就用一头 USB-C、一头 USB-A 的线。<div class="strip"><svg class="art" viewBox="0 0 390 180" style="width:46mm" role="img" aria-label="USB-C 线插进底座背面"><defs><marker id="au" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8590c"/></marker></defs><rect x="4" y="4" width="200" height="172" rx="16" fill="#26292e" stroke="#15171a" stroke-width="3"/><text class="t-dev-s" x="104" y="44" text-anchor="middle">USB-C</text><rect x="64" y="70" width="80" height="34" rx="17" fill="#101114" stroke="#5d646e" stroke-width="3"/><rect x="80" y="82" width="48" height="10" rx="5" fill="#3a3f47"/><path d="M250,87 C300,87 320,130 380,140" fill="none" stroke="#2c3036" stroke-width="20" stroke-linecap="round"/><rect x="196" y="66" width="62" height="42" rx="10" fill="#d6d9de" stroke="#8a919b" stroke-width="3"/><rect x="168" y="74" width="32" height="26" rx="12" fill="#b7bcc4" stroke="#8a919b" stroke-width="3"/><line x1="320" y1="52" x2="250" y2="52" stroke="#e8590c" stroke-width="8" marker-end="url(#au)"/><text class="t-acc" x="300" y="30" text-anchor="middle">插进去</text></svg></div></div></li>
+    <li><div><b>打开电源</b>把 <span class="key">POWER</span> 拨到开（●）。这时红灯 <span class="dot r"></span> 会亮：每次开机，麦克风都是默认静音的，这是为了隐私保护。<div class="strip"><svg class="art" viewBox="0 0 260 170" style="width:26mm" role="img" aria-label="POWER 开关拨到●"><defs><marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8590c"/></marker></defs><rect x="4" y="4" width="252" height="162" rx="16" fill="#26292e" stroke="#15171a" stroke-width="3"/><text class="t-dev" x="130" y="44" text-anchor="middle">POWER</text><rect x="66" y="60" width="128" height="40" rx="7" fill="#101114"/><rect x="72" y="64" width="46" height="32" rx="5" fill="#9aa1ab"/><circle cx="92" cy="134" r="11" fill="#ece8df"/><circle cx="168" cy="134" r="10" fill="none" stroke="#ece8df" stroke-width="3.5"/><line x1="190" y1="80" x2="120" y2="80" stroke="#e8590c" stroke-width="7" marker-end="url(#ap)"/></svg><span class="sarr">→</span><svg class="art" viewBox="0 0 240 132" style="width:30mm" role="img" aria-label="状态灯"><rect x="4" y="4" width="232" height="84" rx="14" fill="#26292e" stroke="#15171a" stroke-width="3"/><circle cx="50" cy="46" r="15" fill="#4a5059"/><circle cx="120" cy="46" r="28" fill="#ff4336" opacity=".28"/><circle cx="120" cy="46" r="15" fill="#ff4336" stroke="#ff4336" stroke-width="2"/><circle cx="190" cy="46" r="15" fill="#4a5059"/><text class="t-s" x="50" y="122" text-anchor="middle">收音</text><text class="t-s" x="120" y="122" text-anchor="middle">静音</text><text class="t-s" x="190" y="122" text-anchor="middle">降噪</text></svg></div></div></li>
+    <li class="hot"><div><b>按一下 MUTE，等灯变白</b>红灯灭了，白灯 <span class="dot w"></span> 亮了，才是开麦了。<b>不按这一下，别人一直听不到你。</b><div class="strip"><svg class="art" viewBox="0 0 240 170" style="width:26mm" role="img" aria-label="按一下 MUTE"><defs><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8590c"/></marker></defs><rect x="4" y="4" width="232" height="162" rx="16" fill="#26292e" stroke="#15171a" stroke-width="3"/><text class="t-dev" x="104" y="46" text-anchor="middle">MUTE</text><circle cx="104" cy="102" r="26" fill="#3d4249" stroke="#0e0f11" stroke-width="3"/><circle cx="98" cy="96" r="9" fill="#5a6069"/><path d="M66,102 a38,38 0 0 1 38,-38" fill="none" stroke="#e8590c" stroke-width="4" opacity=".8" transform="rotate(-20 104 102)"/><path d="M54,102 a50,50 0 0 1 50,-50" fill="none" stroke="#e8590c" stroke-width="4" opacity=".8" transform="rotate(-20 104 102)"/><line x1="214" y1="150" x2="140" y2="118" stroke="#e8590c" stroke-width="8" marker-end="url(#ab)"/></svg><span class="sarr">→</span><svg class="art" viewBox="0 0 240 132" style="width:30mm" role="img" aria-label="状态灯"><rect x="4" y="4" width="232" height="84" rx="14" fill="#26292e" stroke="#15171a" stroke-width="3"/><circle cx="50" cy="46" r="28" fill="#ffffff" opacity=".28"/><circle cx="50" cy="46" r="15" fill="#ffffff" stroke="#c9ccd1" stroke-width="2"/><circle cx="120" cy="46" r="15" fill="#4a5059"/><circle cx="190" cy="46" r="15" fill="#4a5059"/><text class="t-s" x="50" y="122" text-anchor="middle">收音</text><text class="t-s" x="120" y="122" text-anchor="middle">静音</text><text class="t-s" x="190" y="122" text-anchor="middle">降噪</text></svg></div></div></li>
+    <li><div><b>在电脑上选它</b>右键点屏幕右下角的小喇叭 →“声音设置”→“输入”，选“麦克风 (USB Gaming Mic)”，把下面的音量拉到 100。名字前面可能多一个数字，比如“2- USB Gaming Mic”，那也是它。<div class="strip"><svg class="art" viewBox="0 0 600 380" style="width:92mm" role="img" aria-label="Windows 声音设置示意：输入里选 USB Gaming Mic，音量 100"><rect x="3" y="3" width="594" height="374" rx="12" fill="#ffffff" stroke="#c3c8cf" stroke-width="3"/><path d="M3,15 a12,12 0 0 1 12,-12 H585 a12,12 0 0 1 12,12 V46 H3 Z" fill="#eef0f3"/><text class="t-ui-s" x="22" y="32">设置</text><g stroke="#7a828e" stroke-width="3"><line x1="480" y1="25" x2="495" y2="25"/><rect x="515" y="17" width="15" height="15" fill="none"/><path d="M555,17 l15,15 M570,17 l-15,15"/></g><text class="t-ui-b" x="30" y="86">系统 › 声音</text><text class="t-ui-s" x="30" y="126">输入</text><rect x="30" y="138" width="540" height="64" rx="8" fill="#eaf1fa" stroke="#1f5fa8" stroke-width="3"/><g transform="translate(62.0 172.0) scale(1.100)" fill="none" stroke="#1f5fa8" stroke-width="3.2" stroke-linecap="round"><rect x="-5" y="-14" width="10" height="17" rx="5"/><path d="M-10,-2 a10,10 0 0 0 20,0"/><path d="M0,8 v6"/></g><text class="t-ui-b" x="90" y="164">麦克风</text><text class="t-ui-s" x="90" y="190">USB Gaming Mic</text><g><rect x="430" y="151" width="106" height="38" rx="19" fill="#e8590c"/><text class="t-tag" x="483" y="178" text-anchor="middle">选这个</text></g><rect x="30" y="210" width="540" height="56" rx="8" fill="#ffffff" stroke="#dfe3e8" stroke-width="2"/><g transform="translate(62.0 240.0) scale(1.100)" fill="none" stroke="#9aa1ab" stroke-width="3.2" stroke-linecap="round"><rect x="-5" y="-14" width="10" height="17" rx="5"/><path d="M-10,-2 a10,10 0 0 0 20,0"/><path d="M0,8 v6"/></g><text class="t-ui" x="90" y="236">麦克风阵列</text><text class="t-ui-s" x="90" y="258">电脑自带的</text><text class="t-ui" x="30" y="300">音量</text><rect x="30" y="322" width="400" height="8" rx="4" fill="#d5d9df"/><rect x="30" y="322" width="400" height="8" rx="4" fill="#1f5fa8"/><circle cx="430" cy="326" r="12" fill="#1f5fa8" stroke="#fff" stroke-width="3"/><text class="t-ui-b" x="450" y="334">100</text></svg></div></div></li>
+    <li><div><b>说句话试试</b>正常说话，看电平灯。跳到黄色 <span class="dot y"></span> 就调好了；只亮绿色，就把 <span class="key">GAIN</span> 顺着箭头拧大一点。<div class="strip"><svg class="art" viewBox="0 0 240 190" style="width:26mm" role="img" aria-label="GAIN 顺时针拧，声音变大"><defs><marker id="ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8590c"/></marker></defs><rect x="4" y="4" width="232" height="182" rx="16" fill="#26292e" stroke="#15171a" stroke-width="3"/><circle cx="120" cy="92" r="38" fill="#4b5058" stroke="#0e0f11" stroke-width="3"/><line x1="150.0" y1="92.0" x2="158.0" y2="92.0" stroke="#2c3036" stroke-width="3"/><line x1="149.0" y1="99.8" x2="156.7" y2="101.8" stroke="#2c3036" stroke-width="3"/><line x1="146.0" y1="107.0" x2="152.9" y2="111.0" stroke="#2c3036" stroke-width="3"/><line x1="141.2" y1="113.2" x2="146.9" y2="118.9" stroke="#2c3036" stroke-width="3"/><line x1="135.0" y1="118.0" x2="139.0" y2="124.9" stroke="#2c3036" stroke-width="3"/><line x1="127.8" y1="121.0" x2="129.8" y2="128.7" stroke="#2c3036" stroke-width="3"/><line x1="120.0" y1="122.0" x2="120.0" y2="130.0" stroke="#2c3036" stroke-width="3"/><line x1="112.2" y1="121.0" x2="110.2" y2="128.7" stroke="#2c3036" stroke-width="3"/><line x1="105.0" y1="118.0" x2="101.0" y2="124.9" stroke="#2c3036" stroke-width="3"/><line x1="98.8" y1="113.2" x2="93.1" y2="118.9" stroke="#2c3036" stroke-width="3"/><line x1="94.0" y1="107.0" x2="87.1" y2="111.0" stroke="#2c3036" stroke-width="3"/><line x1="91.0" y1="99.8" x2="83.3" y2="101.8" stroke="#2c3036" stroke-width="3"/><line x1="90.0" y1="92.0" x2="82.0" y2="92.0" stroke="#2c3036" stroke-width="3"/><line x1="91.0" y1="84.2" x2="83.3" y2="82.2" stroke="#2c3036" stroke-width="3"/><line x1="94.0" y1="77.0" x2="87.1" y2="73.0" stroke="#2c3036" stroke-width="3"/><line x1="98.8" y1="70.8" x2="93.1" y2="65.1" stroke="#2c3036" stroke-width="3"/><line x1="105.0" y1="66.0" x2="101.0" y2="59.1" stroke="#2c3036" stroke-width="3"/><line x1="112.2" y1="63.0" x2="110.2" y2="55.3" stroke="#2c3036" stroke-width="3"/><line x1="120.0" y1="62.0" x2="120.0" y2="54.0" stroke="#2c3036" stroke-width="3"/><line x1="127.8" y1="63.0" x2="129.8" y2="55.3" stroke="#2c3036" stroke-width="3"/><line x1="135.0" y1="66.0" x2="139.0" y2="59.1" stroke="#2c3036" stroke-width="3"/><line x1="141.2" y1="70.8" x2="146.9" y2="65.1" stroke="#2c3036" stroke-width="3"/><line x1="146.0" y1="77.0" x2="152.9" y2="73.0" stroke="#2c3036" stroke-width="3"/><line x1="149.0" y1="84.2" x2="156.7" y2="82.2" stroke="#2c3036" stroke-width="3"/><circle cx="120" cy="92" r="22" fill="#6a7079"/><path d="M61.7,70.8 A62,62 0 0 1 173.7,61.0" fill="none" stroke="#e8590c" stroke-width="8" marker-end="url(#ak)"/><text class="t-acc" x="202" y="118" text-anchor="middle">变大</text><text class="t-dev" x="120" y="174" text-anchor="middle">GAIN</text></svg><span class="sarr">→</span><svg class="art" viewBox="0 0 469 70" style="width:52mm" role="img" aria-label="电平灯"><rect x="4" y="4" width="461" height="62" rx="12" fill="#26292e" stroke="#15171a" stroke-width="3"/><rect x="16" y="16" width="30" height="38" rx="4" fill="#35c463"/><rect x="53" y="16" width="30" height="38" rx="4" fill="#35c463"/><rect x="90" y="16" width="30" height="38" rx="4" fill="#35c463"/><rect x="127" y="16" width="30" height="38" rx="4" fill="#35c463"/><rect x="164" y="16" width="30" height="38" rx="4" fill="#35c463"/><rect x="201" y="16" width="30" height="38" rx="4" fill="#35c463"/><rect x="238" y="16" width="30" height="38" rx="4" fill="#f5c400"/><rect x="275" y="16" width="30" height="38" rx="4" fill="#f5c400"/><rect x="312" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="349" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="386" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="423" y="16" width="30" height="38" rx="4" fill="#4a5059"/></svg></div></div></li>
   </ol>
-</section>
+  <div class="warn"><b>以后每次开机都一样</b><p>关掉电源、拔掉线、电脑重启以后，麦克风都会回到静音（红灯）。每次开始用之前，都先按一下 <span class="key">MUTE</span>，看到白灯再说话。</p></div>
 
-<!-- 第 3 章 -->
-<section class="chapter" id="place">
-  <p class="ch">第 3 章</p>
-  <h2>怎么摆</h2>
-  <p class="lead2">海绵头对着嘴，离一个拳头远。</p>
-  <figure class="fig-place">
-    <div class="art" data-fig="scene" data-o='{"dist":"约 10 厘米","vb":"40 80 300 190"}' role="img" aria-label="海绵头对着嘴，离嘴大约 10 厘米"></div>
-    <figcaption>从嘴到海绵头，大约一个拳头远。</figcaption>
-  </figure>
-  <div class="trio">
-    <figure>
-      <div class="art" data-fig="scene" data-o='{"vb":"40 60 390 230"}' role="img" aria-label="正确：海绵头对着嘴"></div>
-      <figcaption><span class="ok">✓ 对</span>　海绵头对着嘴。</figcaption>
-    </figure>
-    <figure>
-      <div class="art" data-fig="scene" data-o='{"pose":"side","vb":"40 60 390 230"}' role="img" aria-label="不对：用麦克风的侧面对着嘴"></div>
-      <figcaption><span class="no">✗ 不对</span>　用侧面对着嘴，声音会变小、变闷。</figcaption>
-    </figure>
-    <figure>
-      <div class="art" data-fig="scene" data-o='{"pose":"far","vb":"40 60 390 230"}' role="img" aria-label="不对：离嘴太远"></div>
-      <figcaption><span class="no">✗ 不对</span>　离得太远，声音小，还会录进房间里的杂音。</figcaption>
-    </figure>
-  </div>
+  <h3>怎么摆</h3>
+  <div class="place"><figure><svg class="art" viewBox="0 0 360 250" style="width:45mm" role="img" aria-label="海绵头正对着嘴：对"><defs><marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b636f"/></marker></defs><g><path d="M70,40 c-70,0 -90,60 -80,105 c8,38 36,58 60,62 l6,30 h46 l-4,-34 c18,-4 26,-18 26,-36 l10,-6 l-8,-12 c4,-4 6,-10 2,-16 l-12,-22 c0,-46 -20,-71 -46,-71 z" fill="#f3d2bd"/><path d="M70,40 c-70,0 -90,60 -80,105 c10,-30 20,-50 40,-58 c30,-10 56,-8 78,-26 c-6,-14 -18,-21 -38,-21 z" fill="#3a2a24"/><path d="M110,164 h12" stroke="#b35a4a" stroke-width="4" stroke-linecap="round"/><circle cx="92" cy="112" r="4" fill="#3a2a24"/></g><path d="M274,164 C334,164 314,244 334,230" fill="none" stroke="#2c3036" stroke-width="10" stroke-linecap="round"/><polygon points="236,151 274,151 274,177 236,177" fill="#202328"/><polygon points="190,164 196,149 236,147 236,181 196,179" fill="#555b64" stroke="#3a3f47" stroke-width="2" stroke-linejoin="round"/><circle cx="330" cy="30" r="22" fill="#1d7f47"/><path d="M319,30 l8,8 l14,-16" fill="none" stroke="#fff" stroke-width="5"/></svg><figcaption>对：海绵头正对着嘴</figcaption></figure><figure><svg class="art" viewBox="0 0 360 250" style="width:45mm" role="img" aria-label="麦克风头竖着朝天：不对"><defs><marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b636f"/></marker></defs><g><path d="M70,40 c-70,0 -90,60 -80,105 c8,38 36,58 60,62 l6,30 h46 l-4,-34 c18,-4 26,-18 26,-36 l10,-6 l-8,-12 c4,-4 6,-10 2,-16 l-12,-22 c0,-46 -20,-71 -46,-71 z" fill="#f3d2bd"/><path d="M70,40 c-70,0 -90,60 -80,105 c10,-30 20,-50 40,-58 c30,-10 56,-8 78,-26 c-6,-14 -18,-21 -38,-21 z" fill="#3a2a24"/><path d="M110,164 h12" stroke="#b35a4a" stroke-width="4" stroke-linecap="round"/><circle cx="92" cy="112" r="4" fill="#3a2a24"/></g><path d="M186,188 C186,248 226,268 246,230" fill="none" stroke="#2c3036" stroke-width="10" stroke-linecap="round"/><polygon points="199,150 199,188 173,188 173,150" fill="#202328"/><polygon points="186,104 201,110 203,150 169,150 171,110" fill="#555b64" stroke="#3a3f47" stroke-width="2" stroke-linejoin="round"/><circle cx="330" cy="30" r="22" fill="#c0392b"/><path d="M321,21 l18,18 M339,21 l-18,18" stroke="#fff" stroke-width="5"/></svg><figcaption>不对：麦克风头竖着朝天</figcaption></figure></div>
   <ul class="dots">
-    <li>一个拳头远（大约 10 厘米）最好。再近一点声音会更饱满；贴着嘴的话，说“p”“b”时会有噗噗的喷气声。</li>
-    <li>可以放在嘴巴的稍下方或斜前方，头朝着嘴。这样呼出的气不会直接吹在海绵上。</li>
-    <li>想换位置，就弯鹅颈。不要转圈拧麦克风头，会把它拧松。</li>
-    <li>麦克风头尽量放在底座前面。伸到旁边太远，底座可能会翻。</li>
-    <li>说话时尽量对着麦克风。头转开太多，声音会变小。</li>
+    <li><b>只要海绵头正对着嘴就行。</b></li>
+    <li><b>不要让麦克风头竖着朝天。</b>那样是用侧面对着你，声音会变得很小、很闷，基本收不清。</li>
+    <li>贴着嘴说“p”“b”会有噗噗的喷气声。放在嘴的稍下方或斜前方就好。</li>
+    <li>想换位置就弯鹅颈，别转圈拧麦克风头。麦克风头伸到底座旁边太远，底座可能会翻。</li>
   </ul>
 </section>
 
-<!-- 第 4 章 -->
 <section class="chapter" id="lights">
-  <p class="ch">第 4 章</p>
+  <p class="ch">第 3 章</p>
   <h2>看懂灯</h2>
-
-  <h3>三颗状态灯</h3>
-  <div class="lights">
-    <div class="light-row">
-      <div class="art" data-fig="front" data-o='{"status":"white","crop":"status"}' role="img" aria-label="左边的白灯亮"></div>
-      <p><b>白色麦克风灯亮</b>：正在收音，别人能听到你。</p>
-    </div>
-    <div class="light-row">
-      <div class="art" data-fig="front" data-o='{"status":"red","crop":"status"}' role="img" aria-label="中间的红灯亮"></div>
-      <p><b>红灯亮</b>：闭麦了，别人听不到你。这时麦克风头的电被切断了，一点声音都收不到，可以放心。</p>
-    </div>
-    <div class="light-row">
-      <div class="art" data-fig="front" data-o='{"status":"white","nr":true,"crop":"status"}' role="img" aria-label="左边白灯和右边白灯都亮"></div>
-      <p><b>右边的白灯也亮</b>：降噪开着。开麦、闭麦时都会显示。</p>
-    </div>
-    <div class="light-row">
-      <div class="art" data-fig="front" data-o='{"status":"off","crop":"status"}' role="img" aria-label="三颗灯都不亮"></div>
-      <p><b>全都不亮</b>：电源关了，或者线没插好。</p>
-    </div>
-  </div>
-  <p class="muted">电源开着的时候，左边的白灯和中间的红灯总有一颗亮，不会同时亮。</p>
-
-  <h3>电平灯：你的声音有多大</h3>
-  <figure class="meter-fig">
-    <div class="art" data-fig="meter" data-o='{"lit":12,"zones":true}' role="img" aria-label="12 颗电平灯：1 到 6 绿色是小声，7 到 9 黄色是刚刚好，10 和 11 橙色是有点大，12 红色是太大"></div>
-    <figcaption>12 颗灯全亮时的样子。声音越大，从左往右亮得越多。</figcaption>
-  </figure>
-  <ul class="dots">
-    <li><span class="dot g"></span><b>绿色</b>：声音小。只亮绿色，朋友可能听不太清。</li>
-    <li><span class="dot y"></span><b>黄色</b>：刚刚好。正常说话，让它跳到这里。</li>
-    <li><span class="dot o"></span><b>橙色</b>：有点大。偶尔跳到这里没关系。</li>
-    <li><span class="dot r"></span><b>红色</b>：太大了。老是亮红灯，声音会被压扁，把 <span class="key">GAIN</span> 往回拧一点。</li>
-  </ul>
-  <p>说话时灯往上跳，停下来时灯会慢慢落下。最上面有时会单独留着一颗灯，那是在帮你记住刚才最大到了哪里，过 1 秒它就会落下来。</p>
-  <div class="trio">
-    <figure>
-      <div class="art" data-fig="meter" data-o='{"lit":3}' role="img" aria-label="只亮 3 颗绿灯"></div>
-      <figcaption><b>太小了</b>：GAIN 往箭头方向拧，或者靠近一点。</figcaption>
-    </figure>
-    <figure>
-      <div class="art" data-fig="meter" data-o='{"lit":8,"hold":9}' role="img" aria-label="亮到黄色"></div>
-      <figcaption><b>刚刚好</b>：就这样。</figcaption>
-    </figure>
-    <figure>
-      <div class="art" data-fig="meter" data-o='{"lit":12}' role="img" aria-label="12 颗全亮，最右边是红色"></div>
-      <figcaption><b>太大了</b>：GAIN 往回拧一点。</figcaption>
-    </figure>
-  </div>
-  <div class="tip"><b>小提示</b><span>电平灯只看麦克风这一边。灯在跳，朋友却听不到你，说明麦克风是好的，问题在电脑或软件里，看第 7 章。</span></div>
-
-  <h3>其他的亮法</h3>
-  <ul class="dots">
-    <li><b>刚拨完 MODE</b>：电平灯亮 1 颗、2 颗或 3 颗，半秒后恢复。看第 5 章。</li>
-    <li><b>闭麦的时候</b>：电平灯全灭。</li>
-    <li><b>全亮一下，然后一颗一颗往右走，或者整条在闪</b>：不小心进了校准模式。关掉电源再打开就好。</li>
-    <li><b>只有最右边的红灯一直亮，别的都不亮</b>：出故障了。关掉电源再打开，还这样就告诉我。</li>
-  </ul>
+  <figure><svg class="art" viewBox="0 0 760 250" style="width:100mm" role="img" aria-label="正面的灯：左边三颗状态灯，右边 12 颗电平灯"><rect x="4" y="4" width="752" height="140" rx="18" fill="#26292e" stroke="#15171a" stroke-width="3"/><circle cx="50" cy="52" r="26" fill="#ffffff" opacity=".28"/><circle cx="50" cy="52" r="14" fill="#ffffff" stroke="#c9ccd1" stroke-width="2"/><circle cx="112" cy="52" r="26" fill="#ff4336" opacity=".28"/><circle cx="112" cy="52" r="14" fill="#ff4336" stroke="#ff4336" stroke-width="2"/><circle cx="174" cy="52" r="26" fill="#ffffff" opacity=".28"/><circle cx="174" cy="52" r="14" fill="#ffffff" stroke="#c9ccd1" stroke-width="2"/><g transform="translate(50.0 106.0) scale(1.200)" fill="none" stroke="#ece8df" stroke-width="3.2" stroke-linecap="round"><rect x="-5" y="-14" width="10" height="17" rx="5"/><path d="M-10,-2 a10,10 0 0 0 20,0"/><path d="M0,8 v6"/></g><g transform="translate(112.0 106.0) scale(1.200)" fill="none" stroke="#ece8df" stroke-width="3.2" stroke-linecap="round"><rect x="-5" y="-14" width="10" height="17" rx="5"/><path d="M-10,-2 a10,10 0 0 0 20,0"/><path d="M0,8 v6"/><path d="M-12,-14 L12,12"/></g><g transform="translate(174.0 106.0) scale(1.200)" fill="none" stroke="#ece8df" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-14,0 l3,-8 l4,14 l4,-12 l3,6 h14"/></g><rect x="240" y="30" width="32" height="44" rx="4" fill="#35c463"/><rect x="279" y="30" width="32" height="44" rx="4" fill="#35c463"/><rect x="318" y="30" width="32" height="44" rx="4" fill="#35c463"/><rect x="357" y="30" width="32" height="44" rx="4" fill="#35c463"/><rect x="396" y="30" width="32" height="44" rx="4" fill="#35c463"/><rect x="435" y="30" width="32" height="44" rx="4" fill="#35c463"/><rect x="474" y="30" width="32" height="44" rx="4" fill="#f5c400"/><rect x="513" y="30" width="32" height="44" rx="4" fill="#f5c400"/><rect x="552" y="30" width="32" height="44" rx="4" fill="#f5c400"/><rect x="591" y="30" width="32" height="44" rx="4" fill="#ff8a2a"/><rect x="630" y="30" width="32" height="44" rx="4" fill="#ff8a2a"/><rect x="669" y="30" width="32" height="44" rx="4" fill="#ff4336"/><polygon points="240,124 701,104 701,128 240,128" fill="#ece8df"/><text class="t-s" x="50" y="180" text-anchor="middle">收音</text><text class="t-s" x="112" y="180" text-anchor="middle">静音</text><text class="t-s" x="174" y="180" text-anchor="middle">降噪</text><path d="M240,154 v10 H467 v-10" fill="none" stroke="#35c463" stroke-width="3.5"/><text class="t-s" x="353" y="190" text-anchor="middle">偏小</text><path d="M474,154 v10 H584 v-10" fill="none" stroke="#f5c400" stroke-width="3.5"/><text class="t-s" x="529" y="190" text-anchor="middle">刚刚好</text><path d="M591,154 v10 H662 v-10" fill="none" stroke="#ff8a2a" stroke-width="3.5"/><text class="t-s" x="626" y="190" text-anchor="middle">有点大</text><path d="M669,154 v10 H701 v-10" fill="none" stroke="#ff4336" stroke-width="3.5"/><text class="t-s" x="685" y="190" text-anchor="middle">太大</text><text class="t-m" x="112" y="236" text-anchor="middle">状态灯</text><text class="t-m" x="470" y="236" text-anchor="middle">电平灯：声音越大，往右亮得越多</text></svg><figcaption>底座正面的灯（图里把所有灯都画成亮的）。</figcaption></figure>
+  <table class="plain">
+    <tr><th>灯</th><th>意思</th></tr>
+    <tr><td><svg class="art" viewBox="0 0 240 132" style="width:21mm" role="img" aria-label="状态灯"><rect x="4" y="4" width="232" height="84" rx="14" fill="#26292e" stroke="#15171a" stroke-width="3"/><circle cx="50" cy="46" r="28" fill="#ffffff" opacity=".28"/><circle cx="50" cy="46" r="15" fill="#ffffff" stroke="#c9ccd1" stroke-width="2"/><circle cx="120" cy="46" r="15" fill="#4a5059"/><circle cx="190" cy="46" r="15" fill="#4a5059"/><text class="t-s" x="50" y="122" text-anchor="middle">收音</text><text class="t-s" x="120" y="122" text-anchor="middle">静音</text><text class="t-s" x="190" y="122" text-anchor="middle">降噪</text></svg>左边白灯</td><td>正在收音，别人能听到你。</td></tr>
+    <tr><td><svg class="art" viewBox="0 0 240 132" style="width:21mm" role="img" aria-label="状态灯"><rect x="4" y="4" width="232" height="84" rx="14" fill="#26292e" stroke="#15171a" stroke-width="3"/><circle cx="50" cy="46" r="15" fill="#4a5059"/><circle cx="120" cy="46" r="28" fill="#ff4336" opacity=".28"/><circle cx="120" cy="46" r="15" fill="#ff4336" stroke="#ff4336" stroke-width="2"/><circle cx="190" cy="46" r="15" fill="#4a5059"/><text class="t-s" x="50" y="122" text-anchor="middle">收音</text><text class="t-s" x="120" y="122" text-anchor="middle">静音</text><text class="t-s" x="190" y="122" text-anchor="middle">降噪</text></svg>中间红灯</td><td>已静音，麦克风头断电，别人听不到你。每次开机都是这样，按一下 <span class="key">MUTE</span> 变成白灯就好。</td></tr>
+    <tr><td><svg class="art" viewBox="0 0 240 132" style="width:21mm" role="img" aria-label="状态灯"><rect x="4" y="4" width="232" height="84" rx="14" fill="#26292e" stroke="#15171a" stroke-width="3"/><circle cx="50" cy="46" r="15" fill="#4a5059"/><circle cx="120" cy="46" r="15" fill="#4a5059"/><circle cx="190" cy="46" r="28" fill="#ffffff" opacity=".28"/><circle cx="190" cy="46" r="15" fill="#ffffff" stroke="#c9ccd1" stroke-width="2"/><text class="t-s" x="50" y="122" text-anchor="middle">收音</text><text class="t-s" x="120" y="122" text-anchor="middle">静音</text><text class="t-s" x="190" y="122" text-anchor="middle">降噪</text></svg>右边白灯</td><td>降噪开着（静音时也会显示）。每次开机降噪都是关着的。</td></tr>
+    <tr><td><svg class="art" viewBox="0 0 240 132" style="width:21mm" role="img" aria-label="状态灯"><rect x="4" y="4" width="232" height="84" rx="14" fill="#26292e" stroke="#15171a" stroke-width="3"/><circle cx="50" cy="46" r="15" fill="#4a5059"/><circle cx="120" cy="46" r="15" fill="#4a5059"/><circle cx="190" cy="46" r="15" fill="#4a5059"/><text class="t-s" x="50" y="122" text-anchor="middle">收音</text><text class="t-s" x="120" y="122" text-anchor="middle">静音</text><text class="t-s" x="190" y="122" text-anchor="middle">降噪</text></svg>全都不亮</td><td>电源关了，或者线没插好。</td></tr>
+    <tr><td><svg class="art" viewBox="0 0 469 70" style="width:40mm" role="img" aria-label="电平灯"><rect x="4" y="4" width="461" height="62" rx="12" fill="#26292e" stroke="#15171a" stroke-width="3"/><rect x="16" y="16" width="30" height="38" rx="4" fill="#35c463"/><rect x="53" y="16" width="30" height="38" rx="4" fill="#35c463"/><rect x="90" y="16" width="30" height="38" rx="4" fill="#35c463"/><rect x="127" y="16" width="30" height="38" rx="4" fill="#35c463"/><rect x="164" y="16" width="30" height="38" rx="4" fill="#35c463"/><rect x="201" y="16" width="30" height="38" rx="4" fill="#35c463"/><rect x="238" y="16" width="30" height="38" rx="4" fill="#f5c400"/><rect x="275" y="16" width="30" height="38" rx="4" fill="#f5c400"/><rect x="312" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="349" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="386" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="423" y="16" width="30" height="38" rx="4" fill="#4a5059"/></svg>电平灯</td><td>绿：声音偏小；黄：刚刚好；橙：有点大，偶尔到这里没关系；红：太大了，声音会被压扁，把 <span class="key">GAIN</span> 往回拧。最上面有时会单独留着一颗灯，那是刚才最大到了哪里，1 秒后会落下来。</td></tr>
+    <tr><td><svg class="art" viewBox="0 0 469 70" style="width:40mm" role="img" aria-label="电平灯"><rect x="4" y="4" width="461" height="62" rx="12" fill="#26292e" stroke="#15171a" stroke-width="3"/><rect x="16" y="16" width="30" height="38" rx="4" fill="#35c463"/><rect x="53" y="16" width="30" height="38" rx="4" fill="#35c463"/><rect x="90" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="127" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="164" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="201" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="238" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="275" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="312" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="349" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="386" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="423" y="16" width="30" height="38" rx="4" fill="#4a5059"/></svg>电平灯亮 1、2、3 颗（图里是 2 颗）</td><td>刚拨了 <span class="key">MODE</span>，半秒后恢复（见第 5 章）。</td></tr>
+    <tr><td><svg class="art" viewBox="0 0 469 70" style="width:40mm" role="img" aria-label="电平灯"><rect x="4" y="4" width="461" height="62" rx="12" fill="#26292e" stroke="#15171a" stroke-width="3"/><rect x="16" y="16" width="30" height="38" rx="4" fill="#35c463"/><rect x="53" y="16" width="30" height="38" rx="4" fill="#35c463"/><rect x="90" y="16" width="30" height="38" rx="4" fill="#35c463"/><rect x="127" y="16" width="30" height="38" rx="4" fill="#35c463"/><rect x="164" y="16" width="30" height="38" rx="4" fill="#35c463"/><rect x="201" y="16" width="30" height="38" rx="4" fill="#35c463"/><rect x="238" y="16" width="30" height="38" rx="4" fill="#f5c400"/><rect x="275" y="16" width="30" height="38" rx="4" fill="#f5c400"/><rect x="312" y="16" width="30" height="38" rx="4" fill="#f5c400"/><rect x="349" y="16" width="30" height="38" rx="4" fill="#ff8a2a"/><rect x="386" y="16" width="30" height="38" rx="4" fill="#ff8a2a"/><rect x="423" y="16" width="30" height="38" rx="4" fill="#ff4336"/></svg>全亮一下后一颗一颗往右走，或者整条在闪</td><td>不小心按住 <span class="key">DENOISE</span> 超过 5 秒，进了校准模式，这时别人听不到你。关掉电源再打开就好。</td></tr>
+    <tr><td><svg class="art" viewBox="0 0 469 70" style="width:40mm" role="img" aria-label="电平灯"><rect x="4" y="4" width="461" height="62" rx="12" fill="#26292e" stroke="#15171a" stroke-width="3"/><rect x="16" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="53" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="90" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="127" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="164" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="201" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="238" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="275" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="312" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="349" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="386" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="423" y="16" width="30" height="38" rx="4" fill="#ff4336"/></svg>只有最右边的红灯一直亮</td><td>出故障了。关掉电源再打开；还这样，说明可能坏了。</td></tr>
+  </table>
 </section>
 
-<!-- 第 5 章 -->
-<section class="chapter" id="controls">
+<section class="chapter" id="privacy">
+  <p class="ch">第 4 章</p>
+  <h2>隐私保护：麦开没开，一眼就知道</h2>
+  <p class="lead2">只看一颗灯：白灯亮，别人能听到你；红灯亮，别人听不到你。</p>
+  <div class="state">
+    <div class="box"><svg class="art" viewBox="0 0 240 132" style="width:22mm" role="img" aria-label="状态灯"><rect x="4" y="4" width="232" height="84" rx="14" fill="#26292e" stroke="#15171a" stroke-width="3"/><circle cx="50" cy="46" r="28" fill="#ffffff" opacity=".28"/><circle cx="50" cy="46" r="15" fill="#ffffff" stroke="#c9ccd1" stroke-width="2"/><circle cx="120" cy="46" r="15" fill="#4a5059"/><circle cx="190" cy="46" r="15" fill="#4a5059"/><text class="t-s" x="50" y="122" text-anchor="middle">收音</text><text class="t-s" x="120" y="122" text-anchor="middle">静音</text><text class="t-s" x="190" y="122" text-anchor="middle">降噪</text></svg><p class="big">白灯亮：麦开着</p><p>麦克风正在收音，你说的话会传到电脑上。说话时电平灯会跟着跳。</p></div>
+    <div class="box off"><svg class="art" viewBox="0 0 240 132" style="width:22mm" role="img" aria-label="状态灯"><rect x="4" y="4" width="232" height="84" rx="14" fill="#26292e" stroke="#15171a" stroke-width="3"/><circle cx="50" cy="46" r="15" fill="#4a5059"/><circle cx="120" cy="46" r="28" fill="#ff4336" opacity=".28"/><circle cx="120" cy="46" r="15" fill="#ff4336" stroke="#ff4336" stroke-width="2"/><circle cx="190" cy="46" r="15" fill="#4a5059"/><text class="t-s" x="50" y="122" text-anchor="middle">收音</text><text class="t-s" x="120" y="122" text-anchor="middle">静音</text><text class="t-s" x="190" y="122" text-anchor="middle">降噪</text></svg><p class="big">红灯亮：已静音</p><p>麦克风头的电被切断了，一点声音都收不到。电平灯全灭。</p></div>
+    <div class="box dark"><svg class="art" viewBox="0 0 240 132" style="width:22mm" role="img" aria-label="状态灯"><rect x="4" y="4" width="232" height="84" rx="14" fill="#26292e" stroke="#15171a" stroke-width="3"/><circle cx="50" cy="46" r="15" fill="#4a5059"/><circle cx="120" cy="46" r="15" fill="#4a5059"/><circle cx="190" cy="46" r="15" fill="#4a5059"/><text class="t-s" x="50" y="122" text-anchor="middle">收音</text><text class="t-s" x="120" y="122" text-anchor="middle">静音</text><text class="t-s" x="190" y="122" text-anchor="middle">降噪</text></svg><p class="big">全灭：电源关了</p><p>整个麦克风都断电了，电脑里也找不到这个麦克风。</p></div>
+  </div>
+  <ul class="dots">
+    <li><b>开机默认静音。</b>每次打开电源都是红灯，麦克风不会自己开始听。只有你按一下 <span class="key">MUTE</span>、灯变成白色，才会有声音。</li>
+    <li><b>两颗灯总有一颗亮。</b>只要电源开着，白灯和红灯一定亮着其中一颗，不会都灭，也不会一起亮。</li>
+    <li><b>灯不会骗你。</b>这两颗灯是由 <span class="key">MUTE</span> 键背后的开关电路直接点亮的，不经过任何程序。灯是什么颜色，麦克风头就是什么状态。</li>
+    <li><b>静音是真的断电。</b>按下 <span class="key">MUTE</span>，麦克风头的电源直接被切断。电脑、聊天软件、游戏，甚至麦克风自己的程序，都没办法偷偷把它打开，只有你再亲手按一下 <span class="key">MUTE</span> 才行。</li>
+    <li><b>静音不会让设备“消失”。</b>静音时电脑上的麦克风还在，只是收到的是无声。聊天软件、游戏里的设置不用重新选。</li>
+    <li><b>想彻底关掉，就关背面的总电源。</b>把背面的 <span class="key">POWER</span> 拨到 ○，整个麦克风都会断电，所有灯都灭，电脑里也看不到这个麦克风了，就像把线拔掉一样。再拨回 ● 打开时，它又是静音的。</li>
+  </ul>
+  <figure><svg class="art" viewBox="0 0 760 300" style="width:118mm" role="img" aria-label="按 MUTE 键直接控制开关电路，开关电路同时管麦克风头的电和白灯红灯；程序只能读，不能改"><defs><marker id="apr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8590c"/></marker></defs><defs><marker id="apg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa1ab"/></marker></defs><rect x="20" y="60" width="150" height="80" rx="12" fill="#fdf0e8" stroke="#e8590c" stroke-width="3"/><text class="t-ui-b" x="95" y="96" text-anchor="middle">MUTE 键</text><text class="t-ui-s" x="95" y="124" text-anchor="middle">你的手指</text><rect x="260" y="60" width="180" height="80" rx="12" fill="#ffffff" stroke="#3a3f47" stroke-width="3"/><text class="t-ui-b" x="350" y="96" text-anchor="middle">开关电路</text><text class="t-ui-s" x="350" y="124" text-anchor="middle">记住开 / 关</text><rect x="540" y="20" width="200" height="70" rx="12" fill="#ffffff" stroke="#3a3f47" stroke-width="3"/><text class="t-ui-b" x="640" y="51" text-anchor="middle">麦克风头的电</text><text class="t-ui-s" x="640" y="79" text-anchor="middle">关 = 断电</text><rect x="540" y="120" width="200" height="70" rx="12" fill="#ffffff" stroke="#3a3f47" stroke-width="3"/><text class="t-ui-b" x="640" y="151" text-anchor="middle">白灯 / 红灯</text><text class="t-ui-s" x="640" y="179" text-anchor="middle">直接点亮</text><rect x="230" y="210" width="240" height="70" rx="12" fill="#f3f4f6" stroke="#9aa1ab" stroke-width="3"/><text class="t-ui-b" x="350" y="253" text-anchor="middle">麦克风里的程序</text><line x1="172" y1="100" x2="252" y2="100" stroke="#e8590c" stroke-width="6" marker-end="url(#apr)"/><path d="M442,90 C490,90 490,55 532,55" fill="none" stroke="#e8590c" stroke-width="6" marker-end="url(#apr)"/><path d="M442,110 C490,110 490,155 532,155" fill="none" stroke="#e8590c" stroke-width="6" marker-end="url(#apr)"/><line x1="350" y1="206" x2="350" y2="148" stroke="#9aa1ab" stroke-width="4" stroke-dasharray="8 7" marker-end="url(#apg)"/><text class="t-ui-s" x="366" y="186">只能看，不能改</text></svg><figcaption>按下 MUTE 时：开关电路同时管着麦克风头的电和白灯、红灯；麦克风里的程序只能看，不能改。</figcaption></figure>
+  <div class="tip"><b>小提示</b><p>电平灯只在有声音时才跳，你不说话时它也会慢慢灭下去。所以看麦开没开，以白灯、红灯为准。</p></div>
+</section>
+
+<section class="chapter" id="mode">
   <p class="ch">第 5 章</p>
-  <h2>按键怎么用</h2>
-
-  <h3><span class="key">GAIN</span> 调声音大小</h3>
-  <figure class="fig-s">
-    <div class="art" data-fig="right" data-o='{"vb":"9 8.6 25.4 25.8"}' role="img" aria-label="GAIN 旋钮，上面的箭头顺时针，越来越粗"></div>
-  </figure>
-  <ul class="dots">
-    <li>顺着箭头拧（顺时针），声音变大；往回拧，声音变小。箭头越来越粗，就是“越来越大”的意思。</li>
-    <li>怎么调：正常说话，看电平灯。只亮绿色就往大拧，老是亮红色就往回拧，跳到黄色就对了。</li>
-    <li>电脑里的麦克风音量保持 100 就好，大小都用这个旋钮调。</li>
-  </ul>
-
-  <h3><span class="key">MUTE</span> 闭麦和开麦</h3>
-  <div class="pair three-up">
-    <div class="art" data-fig="right" data-o='{"hl":"mute","vb":"33 12.6 30 14.8"}' role="img" aria-label="MUTE 键"></div>
-    <span class="to-arrow" aria-hidden="true">→</span>
-    <div class="art" data-fig="front" data-o='{"status":"red","crop":"status"}' role="img" aria-label="按一下：红灯亮，闭麦"></div>
-    <span class="to-arrow" aria-hidden="true">⇄</span>
-    <div class="art" data-fig="front" data-o='{"status":"white","crop":"status"}' role="img" aria-label="再按一下：白灯亮，开麦"></div>
+  <h2>指向性：MODE 拨杆怎么选</h2>
+  <p>麦克风头里有前后两只“耳朵”。同一个声音，从前面来会先到前耳朵，从后面来会先到后耳朵。麦克风比较两只耳朵听到的声音，就知道声音是从哪个方向来的，再把不想要的方向压下去。<span class="key">MODE</span> 拨杆选的就是“听哪个方向”。</p>
+  <p class="muted small">下面的图都是从上往下看。蓝色区域是麦克风听得清的地方，越靠外越清楚。</p>
+  <div class="modes">
+    <div class="mode">
+      <svg class="polar" viewBox="0 0 340 420" role="img" aria-label="心形：前面听得清，正后方的室友几乎听不到"><circle class="ring" cx="170" cy="200" r="108"/><path class="pat" d="M170.0,92.0 L173.8,92.1 L177.5,92.4 L181.3,92.9 L185.0,93.6 L188.6,94.4 L192.2,95.5 L195.7,96.8 L199.2,98.2 L202.6,99.8 L205.8,101.6 L209.0,103.5 L212.0,105.6 L214.9,107.8 L217.7,110.2 L220.4,112.7 L222.9,115.4 L225.2,118.1 L227.4,121.0 L229.4,123.9 L231.3,126.9 L233.0,130.0 L234.5,133.2 L235.8,136.4 L237.0,139.7 L238.0,143.0 L238.8,146.3 L239.4,149.6 L239.8,152.9 L240.1,156.2 L240.1,159.5 L240.1,162.7 L239.8,166.0 L239.4,169.1 L238.8,172.2 L238.1,175.2 L237.2,178.2 L236.2,181.0 L235.1,183.8 L233.8,186.4 L232.4,189.0 L230.9,191.4 L229.3,193.8 L227.6,196.0 L225.9,198.0 L224.0,200.0 L222.1,201.8 L220.1,203.5 L218.1,205.1 L216.0,206.5 L213.9,207.7 L211.8,208.9 L209.7,209.9 L207.6,210.8 L205.5,211.5 L203.4,212.2 L201.3,212.7 L199.3,213.0 L197.3,213.3 L195.3,213.4 L193.4,213.5 L191.5,213.5 L189.7,213.3 L188.0,213.1 L186.4,212.8 L184.8,212.4 L183.3,212.0 L181.9,211.5 L180.5,210.9 L179.3,210.3 L178.1,209.7 L177.0,209.0 L176.1,208.3 L175.2,207.7 L174.3,207.0 L173.6,206.3 L173.0,205.6 L172.4,204.9 L171.9,204.3 L171.5,203.6 L171.1,203.1 L170.8,202.5 L170.6,202.0 L170.4,201.6 L170.2,201.2 L170.1,200.8 L170.1,200.5 L170.0,200.3 L170.0,200.1 L170.0,200.0 L170.0,200.0 L170.0,200.0 L170.0,200.1 L170.0,200.3 L169.9,200.5 L169.9,200.8 L169.8,201.2 L169.6,201.6 L169.4,202.0 L169.2,202.5 L168.9,203.1 L168.5,203.6 L168.1,204.3 L167.6,204.9 L167.0,205.6 L166.4,206.3 L165.7,207.0 L164.8,207.7 L163.9,208.3 L163.0,209.0 L161.9,209.7 L160.7,210.3 L159.5,210.9 L158.1,211.5 L156.7,212.0 L155.2,212.4 L153.6,212.8 L152.0,213.1 L150.3,213.3 L148.5,213.5 L146.6,213.5 L144.7,213.4 L142.7,213.3 L140.7,213.0 L138.7,212.7 L136.6,212.2 L134.5,211.5 L132.4,210.8 L130.3,209.9 L128.2,208.9 L126.1,207.7 L124.0,206.5 L121.9,205.1 L119.9,203.5 L117.9,201.8 L116.0,200.0 L114.1,198.0 L112.4,196.0 L110.7,193.8 L109.1,191.4 L107.6,189.0 L106.2,186.4 L104.9,183.8 L103.8,181.0 L102.8,178.2 L101.9,175.2 L101.2,172.2 L100.6,169.1 L100.2,166.0 L99.9,162.7 L99.9,159.5 L99.9,156.2 L100.2,152.9 L100.6,149.6 L101.2,146.3 L102.0,143.0 L103.0,139.7 L104.2,136.4 L105.5,133.2 L107.0,130.0 L108.7,126.9 L110.6,123.9 L112.6,121.0 L114.8,118.1 L117.1,115.4 L119.6,112.7 L122.3,110.2 L125.1,107.8 L128.0,105.6 L131.0,103.5 L134.2,101.6 L137.4,99.8 L140.8,98.2 L144.3,96.8 L147.8,95.5 L151.4,94.4 L155.0,93.6 L158.7,92.9 L162.5,92.4 L166.2,92.1 L170.0,92.0Z"/><rect class="mic" x="163" y="182" width="14" height="36" rx="7"/><g class="who me"><circle cx="170" cy="30" r="14"/><path d="M148,64 a22,20 0 0 1 44,0 z"/><text x="202" y="54" text-anchor="start">你</text></g><g class="who"><circle cx="170" cy="335" r="14"/><path d="M148,369 a22,20 0 0 1 44,0 z"/><text x="170" y="403" text-anchor="middle">室友</text></g></svg>
+      <div>
+        <h3>心形：平时就用这一格</h3>
+        <div class="posrow"><svg class="art" viewBox="0 0 280 180" style="width:21mm" role="img" aria-label="MODE 拨杆位置"><rect x="4" y="4" width="272" height="172" rx="16" fill="#26292e" stroke="#15171a" stroke-width="3"/><text class="t-dev" x="140" y="42" text-anchor="middle">MODE</text><rect x="50" y="56" width="180" height="40" rx="7" fill="#101114"/><rect x="118" y="60" width="44" height="32" rx="5" fill="#9aa1ab"/><path d="M78.0,108.0 L79.4,108.0 L80.8,108.2 L82.2,108.4 L83.5,108.8 L84.8,109.2 L86.1,109.7 L87.4,110.3 L88.6,111.0 L89.8,111.8 L90.9,112.7 L91.9,113.6 L92.9,114.6 L93.8,115.7 L94.6,116.8 L95.3,118.0 L96.0,119.2 L96.5,120.5 L97.0,121.8 L97.4,123.2 L97.7,124.5 L97.9,125.9 L98.0,127.3 L98.0,128.7 L97.9,130.1 L97.7,131.5 L97.4,132.8 L97.0,134.2 L96.5,135.5 L96.0,136.8 L95.3,138.0 L94.6,139.2 L93.8,140.3 L92.9,141.4 L91.9,142.4 L90.9,143.3 L89.8,144.2 L88.6,145.0 L87.4,145.7 L86.1,146.3 L84.8,146.8 L83.5,147.2 L82.2,147.6 L80.8,147.8 L79.4,148.0 L78.0,148.0 L76.6,148.0 L75.2,147.8 L73.8,147.6 L72.5,147.2 L71.2,146.8 L69.9,146.3 L68.6,145.7 L67.4,145.0 L66.2,144.2 L65.1,143.3 L64.1,142.4 L63.1,141.4 L62.2,140.3 L61.4,139.2 L60.7,138.0 L60.0,136.8 L59.5,135.5 L59.0,134.2 L58.6,132.8 L58.3,131.5 L58.1,130.1 L58.0,128.7 L58.0,127.3 L58.1,125.9 L58.3,124.5 L58.6,123.2 L59.0,121.8 L59.5,120.5 L60.0,119.2 L60.7,118.0 L61.4,116.8 L62.2,115.7 L63.1,114.6 L64.1,113.6 L65.1,112.7 L66.2,111.8 L67.4,111.0 L68.6,110.3 L69.9,109.7 L71.2,109.2 L72.5,108.8 L73.8,108.4 L75.2,108.2 L76.6,108.0 L78.0,108.0Z" fill="#ece8df"/><path d="M140.0,108.0 L141.4,108.1 L142.8,108.3 L144.1,108.7 L145.4,109.1 L146.6,109.8 L147.8,110.5 L148.8,111.4 L149.8,112.3 L150.6,113.4 L151.4,114.5 L151.9,115.6 L152.4,116.8 L152.7,118.1 L152.9,119.3 L153.0,120.5 L152.9,121.7 L152.7,122.9 L152.4,124.0 L152.1,125.0 L151.6,126.0 L151.0,126.8 L150.3,127.6 L149.6,128.3 L148.9,128.9 L148.1,129.4 L147.4,129.8 L146.6,130.1 L145.8,130.3 L145.0,130.5 L144.3,130.5 L143.7,130.5 L143.0,130.4 L142.5,130.2 L141.9,130.0 L141.5,129.8 L141.1,129.5 L140.8,129.3 L140.5,129.0 L140.4,128.8 L140.2,128.6 L140.1,128.4 L140.0,128.2 L140.0,128.1 L140.0,128.0 L140.0,128.0 L140.0,128.0 L140.0,128.1 L140.0,128.2 L139.9,128.4 L139.8,128.6 L139.6,128.8 L139.5,129.0 L139.2,129.3 L138.9,129.5 L138.5,129.8 L138.1,130.0 L137.5,130.2 L137.0,130.4 L136.3,130.5 L135.7,130.5 L135.0,130.5 L134.2,130.3 L133.4,130.1 L132.6,129.8 L131.9,129.4 L131.1,128.9 L130.4,128.3 L129.7,127.6 L129.0,126.8 L128.4,126.0 L127.9,125.0 L127.6,124.0 L127.3,122.9 L127.1,121.7 L127.0,120.5 L127.1,119.3 L127.3,118.1 L127.6,116.8 L128.1,115.6 L128.6,114.5 L129.4,113.4 L130.2,112.3 L131.2,111.4 L132.2,110.5 L133.4,109.8 L134.6,109.1 L135.9,108.7 L137.2,108.3 L138.6,108.1 L140.0,108.0Z" fill="#e8590c"/><path d="M202.0,108.0 L203.4,108.1 L204.8,108.3 L206.1,108.7 L207.4,109.2 L208.6,109.9 L209.7,110.7 L210.7,111.7 L211.6,112.7 L212.3,113.8 L212.9,115.0 L213.4,116.2 L213.7,117.4 L213.9,118.7 L213.9,119.9 L213.8,121.2 L213.6,122.4 L213.2,123.5 L212.7,124.5 L212.1,125.5 L211.4,126.3 L210.6,127.1 L209.8,127.7 L208.9,128.2 L208.0,128.6 L207.0,128.9 L206.1,129.0 L205.2,129.1 L204.4,129.0 L203.6,128.8 L202.8,128.5 L202.2,128.1 L202.4,128.3 L202.9,128.8 L203.3,129.3 L203.5,129.8 L203.7,130.4 L203.8,130.9 L203.8,131.4 L203.7,131.9 L203.6,132.3 L203.3,132.7 L203.1,133.0 L202.7,133.2 L202.4,133.3 L202.0,133.4 L201.6,133.3 L201.3,133.2 L200.9,133.0 L200.7,132.7 L200.4,132.3 L200.3,131.9 L200.2,131.4 L200.2,130.9 L200.3,130.4 L200.5,129.8 L200.7,129.3 L201.1,128.8 L201.6,128.3 L201.8,128.1 L201.2,128.5 L200.4,128.8 L199.6,129.0 L198.8,129.1 L197.9,129.0 L197.0,128.9 L196.0,128.6 L195.1,128.2 L194.2,127.7 L193.4,127.1 L192.6,126.3 L191.9,125.5 L191.3,124.5 L190.8,123.5 L190.4,122.4 L190.2,121.2 L190.1,119.9 L190.1,118.7 L190.3,117.4 L190.6,116.2 L191.1,115.0 L191.7,113.8 L192.4,112.7 L193.3,111.7 L194.3,110.7 L195.4,109.9 L196.6,109.2 L197.9,108.7 L199.2,108.3 L200.6,108.1 L202.0,108.0Z" fill="#ece8df"/><text class="t-dev-s" x="40" y="168">前</text><text class="t-dev-s" x="226" y="168">后</text></svg><p class="pos">拨杆在中间 · 电平灯亮 2 颗</p></div>
+        <p>前面听得最清楚，正后方几乎听不到。</p>
+        <p><b>比如：</b>你在宿舍打游戏，室友在你身后外放视频；或者你的音箱在麦克风后面。让麦克风的后面对着吵的地方，那些声音就会小很多。</p>
+      </div>
+    </div>
+    <div class="mode">
+      <svg class="polar" viewBox="0 0 340 420" role="img" aria-label="超心形：听的范围更窄，两边偏后的同学压得最多"><circle class="ring" cx="170" cy="200" r="108"/><path class="pat" d="M170.0,92.0 L173.8,92.1 L177.5,92.4 L181.2,93.0 L184.9,93.7 L188.6,94.7 L192.1,95.8 L195.6,97.2 L199.0,98.7 L202.3,100.5 L205.5,102.4 L208.6,104.5 L211.5,106.7 L214.3,109.2 L216.9,111.7 L219.4,114.4 L221.7,117.2 L223.8,120.2 L225.8,123.2 L227.6,126.3 L229.1,129.5 L230.5,132.8 L231.7,136.1 L232.6,139.5 L233.4,142.9 L234.0,146.3 L234.4,149.7 L234.5,153.1 L234.5,156.5 L234.3,159.8 L233.9,163.1 L233.3,166.4 L232.5,169.5 L231.6,172.6 L230.4,175.6 L229.2,178.5 L227.7,181.2 L226.1,183.9 L224.4,186.4 L222.6,188.8 L220.6,191.1 L218.6,193.2 L216.4,195.1 L214.2,196.9 L211.9,198.5 L209.5,200.0 L207.1,201.3 L204.7,202.4 L202.2,203.4 L199.7,204.2 L197.2,204.8 L194.7,205.3 L192.3,205.6 L189.9,205.7 L187.5,205.7 L185.1,205.5 L182.9,205.2 L180.7,204.7 L178.5,204.2 L176.5,203.5 L174.6,202.6 L172.8,201.7 L171.0,200.7 L170.6,200.4 L172.1,201.6 L173.4,202.9 L174.7,204.2 L175.8,205.6 L176.8,207.0 L177.6,208.4 L178.3,209.9 L178.9,211.4 L179.3,212.8 L179.6,214.3 L179.8,215.7 L179.9,217.1 L179.8,218.5 L179.7,219.8 L179.4,221.0 L179.0,222.2 L178.5,223.3 L177.9,224.3 L177.2,225.3 L176.5,226.1 L175.7,226.8 L174.8,227.5 L173.9,228.0 L173.0,228.4 L172.0,228.7 L171.0,228.9 L170.0,228.9 L169.0,228.9 L168.0,228.7 L167.0,228.4 L166.1,228.0 L165.2,227.5 L164.3,226.8 L163.5,226.1 L162.8,225.3 L162.1,224.3 L161.5,223.3 L161.0,222.2 L160.6,221.0 L160.3,219.8 L160.2,218.5 L160.1,217.1 L160.2,215.7 L160.4,214.3 L160.7,212.8 L161.1,211.4 L161.7,209.9 L162.4,208.4 L163.2,207.0 L164.2,205.6 L165.3,204.2 L166.6,202.9 L167.9,201.6 L169.4,200.4 L169.0,200.7 L167.2,201.7 L165.4,202.6 L163.5,203.5 L161.5,204.2 L159.3,204.7 L157.1,205.2 L154.9,205.5 L152.5,205.7 L150.1,205.7 L147.7,205.6 L145.3,205.3 L142.8,204.8 L140.3,204.2 L137.8,203.4 L135.3,202.4 L132.9,201.3 L130.5,200.0 L128.1,198.5 L125.8,196.9 L123.6,195.1 L121.4,193.2 L119.4,191.1 L117.4,188.8 L115.6,186.4 L113.9,183.9 L112.3,181.2 L110.8,178.5 L109.6,175.6 L108.4,172.6 L107.5,169.5 L106.7,166.4 L106.1,163.1 L105.7,159.8 L105.5,156.5 L105.5,153.1 L105.6,149.7 L106.0,146.3 L106.6,142.9 L107.4,139.5 L108.3,136.1 L109.5,132.8 L110.9,129.5 L112.4,126.3 L114.2,123.2 L116.2,120.2 L118.3,117.2 L120.6,114.4 L123.1,111.7 L125.7,109.2 L128.5,106.7 L131.4,104.5 L134.5,102.4 L137.7,100.5 L141.0,98.7 L144.4,97.2 L147.9,95.8 L151.4,94.7 L155.1,93.7 L158.8,93.0 L162.5,92.4 L166.2,92.1 L170.0,92.0Z"/><rect class="mic" x="163" y="182" width="14" height="36" rx="7"/><g class="who me"><circle cx="170" cy="30" r="14"/><path d="M148,64 a22,20 0 0 1 44,0 z"/><text x="202" y="54" text-anchor="start">你</text></g><g class="who"><circle cx="55" cy="250" r="14"/><path d="M33,284 a22,20 0 0 1 44,0 z"/><text x="55" y="318" text-anchor="middle">同学</text></g><g class="who"><circle cx="284" cy="250" r="14"/><path d="M262,284 a22,20 0 0 1 44,0 z"/><text x="284" y="318" text-anchor="middle">同学</text></g></svg>
+      <div>
+        <h3>超心形：两边有人的时候</h3>
+        <div class="posrow"><svg class="art" viewBox="0 0 280 180" style="width:21mm" role="img" aria-label="MODE 拨杆位置"><rect x="4" y="4" width="272" height="172" rx="16" fill="#26292e" stroke="#15171a" stroke-width="3"/><text class="t-dev" x="140" y="42" text-anchor="middle">MODE</text><rect x="50" y="56" width="180" height="40" rx="7" fill="#101114"/><rect x="180" y="60" width="44" height="32" rx="5" fill="#9aa1ab"/><path d="M78.0,108.0 L79.4,108.0 L80.8,108.2 L82.2,108.4 L83.5,108.8 L84.8,109.2 L86.1,109.7 L87.4,110.3 L88.6,111.0 L89.8,111.8 L90.9,112.7 L91.9,113.6 L92.9,114.6 L93.8,115.7 L94.6,116.8 L95.3,118.0 L96.0,119.2 L96.5,120.5 L97.0,121.8 L97.4,123.2 L97.7,124.5 L97.9,125.9 L98.0,127.3 L98.0,128.7 L97.9,130.1 L97.7,131.5 L97.4,132.8 L97.0,134.2 L96.5,135.5 L96.0,136.8 L95.3,138.0 L94.6,139.2 L93.8,140.3 L92.9,141.4 L91.9,142.4 L90.9,143.3 L89.8,144.2 L88.6,145.0 L87.4,145.7 L86.1,146.3 L84.8,146.8 L83.5,147.2 L82.2,147.6 L80.8,147.8 L79.4,148.0 L78.0,148.0 L76.6,148.0 L75.2,147.8 L73.8,147.6 L72.5,147.2 L71.2,146.8 L69.9,146.3 L68.6,145.7 L67.4,145.0 L66.2,144.2 L65.1,143.3 L64.1,142.4 L63.1,141.4 L62.2,140.3 L61.4,139.2 L60.7,138.0 L60.0,136.8 L59.5,135.5 L59.0,134.2 L58.6,132.8 L58.3,131.5 L58.1,130.1 L58.0,128.7 L58.0,127.3 L58.1,125.9 L58.3,124.5 L58.6,123.2 L59.0,121.8 L59.5,120.5 L60.0,119.2 L60.7,118.0 L61.4,116.8 L62.2,115.7 L63.1,114.6 L64.1,113.6 L65.1,112.7 L66.2,111.8 L67.4,111.0 L68.6,110.3 L69.9,109.7 L71.2,109.2 L72.5,108.8 L73.8,108.4 L75.2,108.2 L76.6,108.0 L78.0,108.0Z" fill="#ece8df"/><path d="M140.0,108.0 L141.4,108.1 L142.8,108.3 L144.1,108.7 L145.4,109.1 L146.6,109.8 L147.8,110.5 L148.8,111.4 L149.8,112.3 L150.6,113.4 L151.4,114.5 L151.9,115.6 L152.4,116.8 L152.7,118.1 L152.9,119.3 L153.0,120.5 L152.9,121.7 L152.7,122.9 L152.4,124.0 L152.1,125.0 L151.6,126.0 L151.0,126.8 L150.3,127.6 L149.6,128.3 L148.9,128.9 L148.1,129.4 L147.4,129.8 L146.6,130.1 L145.8,130.3 L145.0,130.5 L144.3,130.5 L143.7,130.5 L143.0,130.4 L142.5,130.2 L141.9,130.0 L141.5,129.8 L141.1,129.5 L140.8,129.3 L140.5,129.0 L140.4,128.8 L140.2,128.6 L140.1,128.4 L140.0,128.2 L140.0,128.1 L140.0,128.0 L140.0,128.0 L140.0,128.0 L140.0,128.1 L140.0,128.2 L139.9,128.4 L139.8,128.6 L139.6,128.8 L139.5,129.0 L139.2,129.3 L138.9,129.5 L138.5,129.8 L138.1,130.0 L137.5,130.2 L137.0,130.4 L136.3,130.5 L135.7,130.5 L135.0,130.5 L134.2,130.3 L133.4,130.1 L132.6,129.8 L131.9,129.4 L131.1,128.9 L130.4,128.3 L129.7,127.6 L129.0,126.8 L128.4,126.0 L127.9,125.0 L127.6,124.0 L127.3,122.9 L127.1,121.7 L127.0,120.5 L127.1,119.3 L127.3,118.1 L127.6,116.8 L128.1,115.6 L128.6,114.5 L129.4,113.4 L130.2,112.3 L131.2,111.4 L132.2,110.5 L133.4,109.8 L134.6,109.1 L135.9,108.7 L137.2,108.3 L138.6,108.1 L140.0,108.0Z" fill="#ece8df"/><path d="M202.0,108.0 L203.4,108.1 L204.8,108.3 L206.1,108.7 L207.4,109.2 L208.6,109.9 L209.7,110.7 L210.7,111.7 L211.6,112.7 L212.3,113.8 L212.9,115.0 L213.4,116.2 L213.7,117.4 L213.9,118.7 L213.9,119.9 L213.8,121.2 L213.6,122.4 L213.2,123.5 L212.7,124.5 L212.1,125.5 L211.4,126.3 L210.6,127.1 L209.8,127.7 L208.9,128.2 L208.0,128.6 L207.0,128.9 L206.1,129.0 L205.2,129.1 L204.4,129.0 L203.6,128.8 L202.8,128.5 L202.2,128.1 L202.4,128.3 L202.9,128.8 L203.3,129.3 L203.5,129.8 L203.7,130.4 L203.8,130.9 L203.8,131.4 L203.7,131.9 L203.6,132.3 L203.3,132.7 L203.1,133.0 L202.7,133.2 L202.4,133.3 L202.0,133.4 L201.6,133.3 L201.3,133.2 L200.9,133.0 L200.7,132.7 L200.4,132.3 L200.3,131.9 L200.2,131.4 L200.2,130.9 L200.3,130.4 L200.5,129.8 L200.7,129.3 L201.1,128.8 L201.6,128.3 L201.8,128.1 L201.2,128.5 L200.4,128.8 L199.6,129.0 L198.8,129.1 L197.9,129.0 L197.0,128.9 L196.0,128.6 L195.1,128.2 L194.2,127.7 L193.4,127.1 L192.6,126.3 L191.9,125.5 L191.3,124.5 L190.8,123.5 L190.4,122.4 L190.2,121.2 L190.1,119.9 L190.1,118.7 L190.3,117.4 L190.6,116.2 L191.1,115.0 L191.7,113.8 L192.4,112.7 L193.3,111.7 L194.3,110.7 L195.4,109.9 L196.6,109.2 L197.9,108.7 L199.2,108.3 L200.6,108.1 L202.0,108.0Z" fill="#e8590c"/><text class="t-dev-s" x="40" y="168">前</text><text class="t-dev-s" x="226" y="168">后</text></svg><p class="pos">拨杆往后 · 电平灯亮 3 颗</p></div>
+        <p>听的范围比心形更窄，两边和斜后方压得更多；不过正后方会比心形多漏进来一点。</p>
+        <p><b>比如：</b>在网吧、宿舍或者教室里并排坐，左右两边都有人在打字、说话。</p>
+      </div>
+    </div>
+    <div class="mode">
+      <svg class="polar" viewBox="0 0 340 420" role="img" aria-label="全指向：四面八方一样听"><circle class="ring" cx="170" cy="200" r="108"/><path class="pat" d="M170.0,92.0 L173.8,92.1 L177.5,92.3 L181.3,92.6 L185.0,93.1 L188.8,93.6 L192.5,94.4 L196.1,95.2 L199.8,96.2 L203.4,97.3 L206.9,98.5 L210.5,99.9 L213.9,101.3 L217.3,102.9 L220.7,104.6 L224.0,106.5 L227.2,108.4 L230.4,110.5 L233.5,112.6 L236.5,114.9 L239.4,117.3 L242.3,119.7 L245.0,122.3 L247.7,125.0 L250.3,127.7 L252.7,130.6 L255.1,133.5 L257.4,136.5 L259.5,139.6 L261.6,142.8 L263.5,146.0 L265.4,149.3 L267.1,152.7 L268.7,156.1 L270.1,159.5 L271.5,163.1 L272.7,166.6 L273.8,170.2 L274.8,173.9 L275.6,177.5 L276.4,181.2 L276.9,185.0 L277.4,188.7 L277.7,192.5 L277.9,196.2 L278.0,200.0 L277.9,203.8 L277.7,207.5 L277.4,211.3 L276.9,215.0 L276.4,218.8 L275.6,222.5 L274.8,226.1 L273.8,229.8 L272.7,233.4 L271.5,236.9 L270.1,240.5 L268.7,243.9 L267.1,247.3 L265.4,250.7 L263.5,254.0 L261.6,257.2 L259.5,260.4 L257.4,263.5 L255.1,266.5 L252.7,269.4 L250.3,272.3 L247.7,275.0 L245.0,277.7 L242.3,280.3 L239.4,282.7 L236.5,285.1 L233.5,287.4 L230.4,289.5 L227.2,291.6 L224.0,293.5 L220.7,295.4 L217.3,297.1 L213.9,298.7 L210.5,300.1 L206.9,301.5 L203.4,302.7 L199.8,303.8 L196.1,304.8 L192.5,305.6 L188.8,306.4 L185.0,306.9 L181.3,307.4 L177.5,307.7 L173.8,307.9 L170.0,308.0 L166.2,307.9 L162.5,307.7 L158.7,307.4 L155.0,306.9 L151.2,306.4 L147.5,305.6 L143.9,304.8 L140.2,303.8 L136.6,302.7 L133.1,301.5 L129.5,300.1 L126.1,298.7 L122.7,297.1 L119.3,295.4 L116.0,293.5 L112.8,291.6 L109.6,289.5 L106.5,287.4 L103.5,285.1 L100.6,282.7 L97.7,280.3 L95.0,277.7 L92.3,275.0 L89.7,272.3 L87.3,269.4 L84.9,266.5 L82.6,263.5 L80.5,260.4 L78.4,257.2 L76.5,254.0 L74.6,250.7 L72.9,247.3 L71.3,243.9 L69.9,240.5 L68.5,236.9 L67.3,233.4 L66.2,229.8 L65.2,226.1 L64.4,222.5 L63.6,218.8 L63.1,215.0 L62.6,211.3 L62.3,207.5 L62.1,203.8 L62.0,200.0 L62.1,196.2 L62.3,192.5 L62.6,188.7 L63.1,185.0 L63.6,181.2 L64.4,177.5 L65.2,173.9 L66.2,170.2 L67.3,166.6 L68.5,163.1 L69.9,159.5 L71.3,156.1 L72.9,152.7 L74.6,149.3 L76.5,146.0 L78.4,142.8 L80.5,139.6 L82.6,136.5 L84.9,133.5 L87.3,130.6 L89.7,127.7 L92.3,125.0 L95.0,122.3 L97.7,119.7 L100.6,117.3 L103.5,114.9 L106.5,112.6 L109.6,110.5 L112.8,108.4 L116.0,106.5 L119.3,104.6 L122.7,102.9 L126.1,101.3 L129.5,99.9 L133.1,98.5 L136.6,97.3 L140.2,96.2 L143.9,95.2 L147.5,94.4 L151.2,93.6 L155.0,93.1 L158.7,92.6 L162.5,92.3 L166.2,92.1 L170.0,92.0Z"/><rect class="mic" x="163" y="182" width="14" height="36" rx="7"/><g class="who me"><circle cx="170" cy="30" r="14"/><path d="M148,64 a22,20 0 0 1 44,0 z"/><text x="202" y="54" text-anchor="start">你</text></g><g class="who"><circle cx="32" cy="170" r="14"/><path d="M10,204 a22,20 0 0 1 44,0 z"/><text x="32" y="238" text-anchor="middle">朋友</text></g><g class="who"><circle cx="308" cy="170" r="14"/><path d="M286,204 a22,20 0 0 1 44,0 z"/><text x="308" y="238" text-anchor="middle">朋友</text></g><g class="who"><circle cx="170" cy="335" r="14"/><path d="M148,369 a22,20 0 0 1 44,0 z"/><text x="170" y="403" text-anchor="middle">朋友</text></g></svg>
+      <div>
+        <h3>全指向：大家一起说的时候</h3>
+        <div class="posrow"><svg class="art" viewBox="0 0 280 180" style="width:21mm" role="img" aria-label="MODE 拨杆位置"><rect x="4" y="4" width="272" height="172" rx="16" fill="#26292e" stroke="#15171a" stroke-width="3"/><text class="t-dev" x="140" y="42" text-anchor="middle">MODE</text><rect x="50" y="56" width="180" height="40" rx="7" fill="#101114"/><rect x="56" y="60" width="44" height="32" rx="5" fill="#9aa1ab"/><path d="M78.0,108.0 L79.4,108.0 L80.8,108.2 L82.2,108.4 L83.5,108.8 L84.8,109.2 L86.1,109.7 L87.4,110.3 L88.6,111.0 L89.8,111.8 L90.9,112.7 L91.9,113.6 L92.9,114.6 L93.8,115.7 L94.6,116.8 L95.3,118.0 L96.0,119.2 L96.5,120.5 L97.0,121.8 L97.4,123.2 L97.7,124.5 L97.9,125.9 L98.0,127.3 L98.0,128.7 L97.9,130.1 L97.7,131.5 L97.4,132.8 L97.0,134.2 L96.5,135.5 L96.0,136.8 L95.3,138.0 L94.6,139.2 L93.8,140.3 L92.9,141.4 L91.9,142.4 L90.9,143.3 L89.8,144.2 L88.6,145.0 L87.4,145.7 L86.1,146.3 L84.8,146.8 L83.5,147.2 L82.2,147.6 L80.8,147.8 L79.4,148.0 L78.0,148.0 L76.6,148.0 L75.2,147.8 L73.8,147.6 L72.5,147.2 L71.2,146.8 L69.9,146.3 L68.6,145.7 L67.4,145.0 L66.2,144.2 L65.1,143.3 L64.1,142.4 L63.1,141.4 L62.2,140.3 L61.4,139.2 L60.7,138.0 L60.0,136.8 L59.5,135.5 L59.0,134.2 L58.6,132.8 L58.3,131.5 L58.1,130.1 L58.0,128.7 L58.0,127.3 L58.1,125.9 L58.3,124.5 L58.6,123.2 L59.0,121.8 L59.5,120.5 L60.0,119.2 L60.7,118.0 L61.4,116.8 L62.2,115.7 L63.1,114.6 L64.1,113.6 L65.1,112.7 L66.2,111.8 L67.4,111.0 L68.6,110.3 L69.9,109.7 L71.2,109.2 L72.5,108.8 L73.8,108.4 L75.2,108.2 L76.6,108.0 L78.0,108.0Z" fill="#e8590c"/><path d="M140.0,108.0 L141.4,108.1 L142.8,108.3 L144.1,108.7 L145.4,109.1 L146.6,109.8 L147.8,110.5 L148.8,111.4 L149.8,112.3 L150.6,113.4 L151.4,114.5 L151.9,115.6 L152.4,116.8 L152.7,118.1 L152.9,119.3 L153.0,120.5 L152.9,121.7 L152.7,122.9 L152.4,124.0 L152.1,125.0 L151.6,126.0 L151.0,126.8 L150.3,127.6 L149.6,128.3 L148.9,128.9 L148.1,129.4 L147.4,129.8 L146.6,130.1 L145.8,130.3 L145.0,130.5 L144.3,130.5 L143.7,130.5 L143.0,130.4 L142.5,130.2 L141.9,130.0 L141.5,129.8 L141.1,129.5 L140.8,129.3 L140.5,129.0 L140.4,128.8 L140.2,128.6 L140.1,128.4 L140.0,128.2 L140.0,128.1 L140.0,128.0 L140.0,128.0 L140.0,128.0 L140.0,128.1 L140.0,128.2 L139.9,128.4 L139.8,128.6 L139.6,128.8 L139.5,129.0 L139.2,129.3 L138.9,129.5 L138.5,129.8 L138.1,130.0 L137.5,130.2 L137.0,130.4 L136.3,130.5 L135.7,130.5 L135.0,130.5 L134.2,130.3 L133.4,130.1 L132.6,129.8 L131.9,129.4 L131.1,128.9 L130.4,128.3 L129.7,127.6 L129.0,126.8 L128.4,126.0 L127.9,125.0 L127.6,124.0 L127.3,122.9 L127.1,121.7 L127.0,120.5 L127.1,119.3 L127.3,118.1 L127.6,116.8 L128.1,115.6 L128.6,114.5 L129.4,113.4 L130.2,112.3 L131.2,111.4 L132.2,110.5 L133.4,109.8 L134.6,109.1 L135.9,108.7 L137.2,108.3 L138.6,108.1 L140.0,108.0Z" fill="#ece8df"/><path d="M202.0,108.0 L203.4,108.1 L204.8,108.3 L206.1,108.7 L207.4,109.2 L208.6,109.9 L209.7,110.7 L210.7,111.7 L211.6,112.7 L212.3,113.8 L212.9,115.0 L213.4,116.2 L213.7,117.4 L213.9,118.7 L213.9,119.9 L213.8,121.2 L213.6,122.4 L213.2,123.5 L212.7,124.5 L212.1,125.5 L211.4,126.3 L210.6,127.1 L209.8,127.7 L208.9,128.2 L208.0,128.6 L207.0,128.9 L206.1,129.0 L205.2,129.1 L204.4,129.0 L203.6,128.8 L202.8,128.5 L202.2,128.1 L202.4,128.3 L202.9,128.8 L203.3,129.3 L203.5,129.8 L203.7,130.4 L203.8,130.9 L203.8,131.4 L203.7,131.9 L203.6,132.3 L203.3,132.7 L203.1,133.0 L202.7,133.2 L202.4,133.3 L202.0,133.4 L201.6,133.3 L201.3,133.2 L200.9,133.0 L200.7,132.7 L200.4,132.3 L200.3,131.9 L200.2,131.4 L200.2,130.9 L200.3,130.4 L200.5,129.8 L200.7,129.3 L201.1,128.8 L201.6,128.3 L201.8,128.1 L201.2,128.5 L200.4,128.8 L199.6,129.0 L198.8,129.1 L197.9,129.0 L197.0,128.9 L196.0,128.6 L195.1,128.2 L194.2,127.7 L193.4,127.1 L192.6,126.3 L191.9,125.5 L191.3,124.5 L190.8,123.5 L190.4,122.4 L190.2,121.2 L190.1,119.9 L190.1,118.7 L190.3,117.4 L190.6,116.2 L191.1,115.0 L191.7,113.8 L192.4,112.7 L193.3,111.7 L194.3,110.7 L195.4,109.9 L196.6,109.2 L197.9,108.7 L199.2,108.3 L200.6,108.1 L202.0,108.0Z" fill="#ece8df"/><text class="t-dev-s" x="40" y="168">前</text><text class="t-dev-s" x="226" y="168">后</text></svg><p class="pos">拨杆往前 · 电平灯亮 1 颗</p></div>
+        <p>四面八方一样听。</p>
+        <p><b>比如：</b>几个人围着一台电脑，一起和远方的朋友语音；或者你要在屋里走来走去边走边说。</p>
+      </div>
+    </div>
   </div>
   <ul class="dots">
-    <li>按一下闭麦，红灯亮；再按一下开麦，白灯亮。</li>
-    <li>闭麦时麦克风头直接断电，别人一点都听不到。</li>
-    <li>开麦后大约 0.1 秒就有声音，不会“砰”的一声。</li>
-    <li>每次打开电源都是闭麦，记得按一下。</li>
+    <li>“往前”就是朝着有灯的那一面。拨完以后，电平灯会亮 1、2 或 3 颗，半秒后恢复，告诉你现在是哪一格。</li>
+    <li>不管哪一格，海绵头都要对着你。拿侧面或后面对着嘴，你自己的声音也会被压小。</li>
+    <li>指向性管的是说话、打字这类声音。很低沉的声音（比如空调的嗡嗡声）三格差不多。</li>
   </ul>
-
-  <h3><span class="key">DENOISE</span> 降噪</h3>
-  <div class="pair">
-    <div class="art" data-fig="right" data-o='{"hl":"denoise","vb":"33 12.6 30 14.8"}' role="img" aria-label="DENOISE 键"></div>
-    <span class="to-arrow" aria-hidden="true">→</span>
-    <div class="art" data-fig="front" data-o='{"status":"white","nr":true,"crop":"status"}' role="img" aria-label="右边的白灯亮，降噪开着"></div>
-  </div>
-  <ul class="dots">
-    <li>按一下打开，右边的白灯亮；再按一下关掉。</li>
-    <li>打开以后，你不说话的时候，键盘声、风扇声会被压小。你说话的时候，它不会把你的声音变小；但如果你说话的同时旁边很吵，那些噪声它压不掉。</li>
-    <li>每次关掉电源再打开，降噪都是关着的，想用就再按一下。</li>
-  </ul>
-  <div class="warn"><b>注意</b><span>按一下就松手。按住不放 5 秒，会进入校准模式（给做麦克风的人用的），这时别人听不到你。不小心进去了，关掉电源再打开就好。</span></div>
-
-  <h3><span class="key">MODE</span> 听哪个方向</h3>
-  <p>这个拨杆有三格。下面图里蓝色的区域，是麦克风听得清的地方。</p>
-  <div class="trio">
-    <figure>
-      <div class="art" data-fig="polar" data-o='{"a":1}' role="img" aria-label="全向：一个圆，四面八方都听得到，包括键盘和音箱"></div>
-      <div class="art mini" data-fig="right" data-o='{"lever":"front","vb":"62 13.2 19 20.6"}' role="img" aria-label="拨杆在最前面一格，对着圆形图案"></div>
-      <figcaption><span class="tag">往前拨（圆形图案）</span><br>四面八方都听。几个人围在一起说话，或者你离麦克风比较远时用。</figcaption>
-    </figure>
-    <figure>
-      <div class="art" data-fig="polar" data-o='{"a":0.5}' role="img" aria-label="心形：主要听前面，后面的音箱听不到"></div>
-      <div class="art mini" data-fig="right" data-o='{"lever":"mid","vb":"62 13.2 19 20.6"}' role="img" aria-label="拨杆在中间一格，对着心形图案"></div>
-      <figcaption><span class="tag">中间（心形图案）</span><br>主要听前面，后面的声音小很多。平时用这一格就好。</figcaption>
-    </figure>
-    <figure>
-      <div class="art" data-fig="polar" data-o='{"a":0.37}' role="img" aria-label="超心形：只听正前方，两边和斜后方的键盘也听不到"></div>
-      <div class="art mini" data-fig="right" data-o='{"lever":"back","vb":"62 13.2 19 20.6"}' role="img" aria-label="拨杆在最后面一格，对着下面带小点的图案"></div>
-      <figcaption><span class="tag">往后拨（下面带个小点的图案）</span><br>只听正前方，两边和斜后方的声音也小很多。旁边有人打字、说话时用。</figcaption>
-    </figure>
-  </div>
-  <ul class="dots">
-    <li>“往前”就是朝着有灯的那一面。</li>
-    <li>拨完以后，电平灯会亮半秒告诉你现在是哪一格：亮 1 颗是四面八方，2 颗是心形，3 颗是带小点的那一格。</li>
-    <li>不管哪一格，海绵头都要对着你。</li>
-  </ul>
-
-  <h3><span class="key">POWER</span> 用完了</h3>
-  <div class="pair">
-    <div class="art" data-fig="back" data-o='{"power":"off","vb":"12.4 13.2 13.3 19"}' role="img" aria-label="POWER 拨杆拨到空心圈，关机"></div>
-    <span class="to-arrow" aria-hidden="true">→</span>
-    <div class="art" data-fig="front" data-o='{"status":"off","crop":"status"}' role="img" aria-label="灯全灭"></div>
-  </div>
-  <p>把后面的 <span class="key">POWER</span> 拨到空心圈 <span class="sym">○</span> 就关了。不用拔线，也不用先闭麦。线一直插着也没关系。</p>
 </section>
 
-<!-- 第 6 章 -->
-<section class="chapter" id="computer">
+<section class="chapter" id="life">
   <p class="ch">第 6 章</p>
-  <h2>电脑上的设置</h2>
-
-  <h3>Windows</h3>
-  <p>第 2 章第 4 步已经教过：在“声音设置”的“输入”里选 USB Gaming Mic，音量拉到 100。</p>
-  <p>还是没声音的话，打开“设置 → 隐私和安全性 → 麦克风”，把“麦克风访问权限”和“让应用访问麦克风”都打开。</p>
-
-  <h3>Discord</h3>
-  <ol class="plain">
-    <li>点左下角的齿轮（用户设置）。</li>
-    <li>左边选“语音和视频”。</li>
-    <li>“输入设备”选“麦克风 (USB Gaming Mic)”。</li>
-    <li>“输入音量”拉到最右边。</li>
-  </ol>
-  <p>同一页下面有测试按钮，点了以后说句话，就能听到自己的声音。</p>
-
-  <h3>游戏</h3>
-  <p>在游戏的设置里找“语音”或“音频”，把麦克风（输入设备）选成 USB Gaming Mic。只能选“默认”也没关系，第 4 步在 Windows 里选中它以后，它就是默认的了。</p>
-
-  <h3>苹果电脑</h3>
-  <p>打开“系统设置 → 声音 → 输入”，选 USB Gaming Mic。</p>
-</section>
-
-<!-- 第 7 章 -->
-<section class="chapter" id="help">
-  <p class="ch">第 7 章</p>
-  <h2>出问题怎么办</h2>
-  <div class="qa">
-    <article class="qa-item">
-      <h3><span class="n">1</span>灯一颗都不亮</h3>
-      <ul class="dots">
-        <li>线的两头都插紧了吗？</li>
-        <li>后面的 <span class="key">POWER</span> 拨到 <span class="sym">●</span> 了吗？</li>
-        <li>换一个 USB 口，或者换一根线试试。</li>
-      </ul>
-    </article>
-    <article class="qa-item">
-      <h3><span class="n">2</span>红灯亮着，朋友听不到我</h3>
-      <p>这是闭麦了。按一下 <span class="key">MUTE</span>，白灯亮就好了。</p>
-    </article>
-    <article class="qa-item">
-      <h3><span class="n">3</span>白灯亮，电平灯也在跳，朋友还是听不到我</h3>
-      <p>麦克风是好的，问题在电脑这边：</p>
-      <ul class="dots">
-        <li>Windows 的声音设置里，选的是 USB Gaming Mic 吗？（第 2 章第 4 步）</li>
-        <li>Windows 里麦克风的音量，是不是被拉到 0 了？</li>
-        <li>Discord 或游戏里，输入设备选对了吗？软件里是不是按了静音？</li>
-        <li>隐私设置里，麦克风权限打开了吗？（第 6 章）</li>
-      </ul>
-    </article>
-    <article class="qa-item">
-      <h3><span class="n">4</span>电脑里找不到 USB Gaming Mic</h3>
-      <ul class="dots">
-        <li>底座的灯亮吗？不亮先看第 1 条。</li>
-        <li>换一根线。有的线只能充电，灯会亮，电脑却认不出来。</li>
-        <li>直接插在电脑上，别插在键盘或显示器的口上。</li>
-        <li>关掉电源，再打开。</li>
-      </ul>
-    </article>
-    <article class="qa-item">
-      <h3><span class="n">5</span>朋友说我声音太小</h3>
-      <ul class="dots">
-        <li><span class="key">GAIN</span> 往箭头方向拧，说话时让电平灯跳到黄色。</li>
-        <li>海绵头对着嘴，离一个拳头远。用侧面对着嘴，声音会小很多。</li>
-      </ul>
-    </article>
-    <article class="qa-item">
-      <h3><span class="n">6</span>朋友说我声音太大、破音</h3>
-      <ul class="dots">
-        <li><span class="key">GAIN</span> 往回拧，别让红灯老是亮。</li>
-        <li>离远一点点。</li>
-      </ul>
-    </article>
-    <article class="qa-item">
-      <h3><span class="n">7</span>朋友说我的声音忽大忽小</h3>
-      <ul class="dots">
-        <li>说话时尽量对着麦克风，别转头太多。</li>
-        <li>软件的“自动调整音量”可能在捣乱。Discord 的“语音和视频”里有“自动增益控制”，关掉试试。</li>
-      </ul>
-    </article>
-    <article class="qa-item">
-      <h3><span class="n">8</span>有噗噗的喷气声</h3>
-      <ul class="dots">
-        <li>海绵套好了吗？</li>
-        <li>把麦克风放到嘴的稍下方或斜前方，别正对着嘴吹气。</li>
-      </ul>
-    </article>
-    <article class="qa-item">
-      <h3><span class="n">9</span>键盘声、风扇声太吵</h3>
-      <ul class="dots">
-        <li>按 <span class="key">DENOISE</span> 打开降噪。</li>
-        <li><span class="key">MODE</span> 拨到中间，或者往后拨。</li>
-        <li>让键盘在麦克风的后面或旁边，别在海绵头的前面。</li>
-      </ul>
-    </article>
-    <article class="qa-item">
-      <h3><span class="n">10</span>朋友听到了他们自己的回声</h3>
-      <ul class="dots">
-        <li>这是你音箱里的声音被麦克风录进去了。戴上耳机就好。</li>
-        <li>不想戴耳机：<span class="key">MODE</span> 拨到中间，让麦克风的屁股（后面）对着音箱。</li>
-      </ul>
-    </article>
-    <article class="qa-item">
-      <h3><span class="n">11</span>电平灯全亮一下，然后一颗一颗往右走，或者整条在闪</h3>
-      <p>不小心按住 <span class="key">DENOISE</span> 太久，进了校准模式。这时别人听不到你。关掉电源再打开就好。</p>
-    </article>
-    <article class="qa-item">
-      <h3><span class="n">12</span>只有最右边的红灯一直亮</h3>
-      <p>出故障了。关掉电源再打开。还这样，就告诉我。</p>
-    </article>
-    <article class="qa-item">
-      <h3><span class="n">13</span>电脑关机了，灯还亮着</h3>
-      <p>有的电脑关机以后，USB 口还有电。把 <span class="key">POWER</span> 拨到 <span class="sym">○</span> 就好。</p>
-    </article>
-    <article class="qa-item">
-      <h3><span class="n">14</span>能插手机、PS5、Switch 吗？</h3>
-      <p>它是为电脑做的。Windows 电脑和苹果电脑都能用，PS5 和 Switch 用不了。</p>
-    </article>
+  <h2>生活中的用法</h2>
+  <p>几个常见的情况，照着做就行。</p>
+  <div class="scene">
+    <h3>打游戏时，突然要接电话</h3><div class="strip"><svg class="art" viewBox="0 0 120 120" style="width:15mm" role="img" aria-label="来电话"><g fill="none" stroke="#3a3f47" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><rect x="34" y="12" width="52" height="96" rx="9"/><path d="M52,96 h16"/><path d="M96,40 a20,20 0 0 1 0,30 M106,30 a34,34 0 0 1 0,50" stroke="#e8590c"/></g></svg><span class="sarr">→</span><svg class="art" viewBox="0 0 240 170" style="width:21mm" role="img" aria-label="按一下 MUTE"><defs><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8590c"/></marker></defs><rect x="4" y="4" width="232" height="162" rx="16" fill="#26292e" stroke="#15171a" stroke-width="3"/><text class="t-dev" x="104" y="46" text-anchor="middle">MUTE</text><circle cx="104" cy="102" r="26" fill="#3d4249" stroke="#0e0f11" stroke-width="3"/><circle cx="98" cy="96" r="9" fill="#5a6069"/><path d="M66,102 a38,38 0 0 1 38,-38" fill="none" stroke="#e8590c" stroke-width="4" opacity=".8" transform="rotate(-20 104 102)"/><path d="M54,102 a50,50 0 0 1 50,-50" fill="none" stroke="#e8590c" stroke-width="4" opacity=".8" transform="rotate(-20 104 102)"/><line x1="214" y1="150" x2="140" y2="118" stroke="#e8590c" stroke-width="8" marker-end="url(#ab)"/></svg><span class="sarr">→</span><svg class="art" viewBox="0 0 240 132" style="width:24mm" role="img" aria-label="状态灯"><rect x="4" y="4" width="232" height="84" rx="14" fill="#26292e" stroke="#15171a" stroke-width="3"/><circle cx="50" cy="46" r="15" fill="#4a5059"/><circle cx="120" cy="46" r="28" fill="#ff4336" opacity=".28"/><circle cx="120" cy="46" r="15" fill="#ff4336" stroke="#ff4336" stroke-width="2"/><circle cx="190" cy="46" r="15" fill="#4a5059"/><text class="t-s" x="50" y="122" text-anchor="middle">收音</text><text class="t-s" x="120" y="122" text-anchor="middle">静音</text><text class="t-s" x="190" y="122" text-anchor="middle">降噪</text></svg></div><div class="strip"><span class="lbl2">打完电话</span><span class="sarr">→</span><svg class="art" viewBox="0 0 240 170" style="width:21mm" role="img" aria-label="按一下 MUTE"><defs><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8590c"/></marker></defs><rect x="4" y="4" width="232" height="162" rx="16" fill="#26292e" stroke="#15171a" stroke-width="3"/><text class="t-dev" x="104" y="46" text-anchor="middle">MUTE</text><circle cx="104" cy="102" r="26" fill="#3d4249" stroke="#0e0f11" stroke-width="3"/><circle cx="98" cy="96" r="9" fill="#5a6069"/><path d="M66,102 a38,38 0 0 1 38,-38" fill="none" stroke="#e8590c" stroke-width="4" opacity=".8" transform="rotate(-20 104 102)"/><path d="M54,102 a50,50 0 0 1 50,-50" fill="none" stroke="#e8590c" stroke-width="4" opacity=".8" transform="rotate(-20 104 102)"/><line x1="214" y1="150" x2="140" y2="118" stroke="#e8590c" stroke-width="8" marker-end="url(#ab)"/></svg><span class="sarr">→</span><svg class="art" viewBox="0 0 240 132" style="width:24mm" role="img" aria-label="状态灯"><rect x="4" y="4" width="232" height="84" rx="14" fill="#26292e" stroke="#15171a" stroke-width="3"/><circle cx="50" cy="46" r="28" fill="#ffffff" opacity=".28"/><circle cx="50" cy="46" r="15" fill="#ffffff" stroke="#c9ccd1" stroke-width="2"/><circle cx="120" cy="46" r="15" fill="#4a5059"/><circle cx="190" cy="46" r="15" fill="#4a5059"/><text class="t-s" x="50" y="122" text-anchor="middle">收音</text><text class="t-s" x="120" y="122" text-anchor="middle">静音</text><text class="t-s" x="190" y="122" text-anchor="middle">降噪</text></svg></div>
+    <ul class="flow">
+      <li>按一下侧面的 <span class="key">MUTE</span> 键。麦克风马上被彻底静音，状态灯变成红色 <span class="nw"><span class="dot r"></span>，</span>队友听不到你打电话。</li>
+      <li>电话打完了，再按一下 <span class="key">MUTE</span>。灯变回白色 <span class="nw"><span class="dot w"></span>，</span>大约 0.1 秒后就能继续说话，不会有“砰”的一声。</li>
+    </ul>
+  </div>
+  <div class="scene">
+    <h3>家里人推门进来跟你说话，或者想咳嗽、喝口水</h3><div class="strip"><svg class="art" viewBox="0 0 120 120" style="width:15mm" role="img" aria-label="有人跟你说话"><g fill="none" stroke="#3a3f47" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><circle cx="46" cy="34" r="16"/><path d="M18,106 c0,-34 12,-50 28,-50 s28,16 28,50"/><path d="M78,22 h32 a6,6 0 0 1 6,6 v18 a6,6 0 0 1 -6,6 h-20 l-10,10 v-10 h-2 a6,6 0 0 1 -6,-6 v-18 a6,6 0 0 1 6,-6 z" stroke="#e8590c"/></g></svg><span class="sarr">→</span><svg class="art" viewBox="0 0 240 170" style="width:21mm" role="img" aria-label="按一下 MUTE"><defs><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8590c"/></marker></defs><rect x="4" y="4" width="232" height="162" rx="16" fill="#26292e" stroke="#15171a" stroke-width="3"/><text class="t-dev" x="104" y="46" text-anchor="middle">MUTE</text><circle cx="104" cy="102" r="26" fill="#3d4249" stroke="#0e0f11" stroke-width="3"/><circle cx="98" cy="96" r="9" fill="#5a6069"/><path d="M66,102 a38,38 0 0 1 38,-38" fill="none" stroke="#e8590c" stroke-width="4" opacity=".8" transform="rotate(-20 104 102)"/><path d="M54,102 a50,50 0 0 1 50,-50" fill="none" stroke="#e8590c" stroke-width="4" opacity=".8" transform="rotate(-20 104 102)"/><line x1="214" y1="150" x2="140" y2="118" stroke="#e8590c" stroke-width="8" marker-end="url(#ab)"/></svg><span class="sarr">→</span><svg class="art" viewBox="0 0 240 132" style="width:24mm" role="img" aria-label="状态灯"><rect x="4" y="4" width="232" height="84" rx="14" fill="#26292e" stroke="#15171a" stroke-width="3"/><circle cx="50" cy="46" r="15" fill="#4a5059"/><circle cx="120" cy="46" r="28" fill="#ff4336" opacity=".28"/><circle cx="120" cy="46" r="15" fill="#ff4336" stroke="#ff4336" stroke-width="2"/><circle cx="190" cy="46" r="15" fill="#4a5059"/><text class="t-s" x="50" y="122" text-anchor="middle">收音</text><text class="t-s" x="120" y="122" text-anchor="middle">静音</text><text class="t-s" x="190" y="122" text-anchor="middle">降噪</text></svg></div>
+    <ul class="flow">
+      <li>同样按一下 <span class="key">MUTE</span>，看到红灯再开口。说完再按回来，看到白灯就能继续。</li>
+    </ul>
+  </div>
+  <div class="scene">
+    <h3>开黑的时候，朋友说你的键盘声太吵</h3><div class="strip"><svg class="art" viewBox="0 0 120 120" style="width:15mm" role="img" aria-label="键盘声"><g fill="none" stroke="#3a3f47" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="34" width="104" height="54" rx="8"/><path d="M22,52 h6"/><path d="M37,52 h6"/><path d="M52,52 h6"/><path d="M67,52 h6"/><path d="M82,52 h6"/><path d="M97,52 h6"/><path d="M22,66 h6"/><path d="M37,66 h6"/><path d="M52,66 h6"/><path d="M67,66 h6"/><path d="M82,66 h6"/><path d="M97,66 h6"/><path d="M36,80 h48"/><path d="M30,20 l6,-8 M60,16 v-10 M90,20 l-6,-8" stroke="#e8590c"/></g></svg><span class="sarr">→</span><svg class="art" viewBox="0 0 240 170" style="width:21mm" role="img" aria-label="按一下 DENOISE"><defs><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8590c"/></marker></defs><rect x="4" y="4" width="232" height="162" rx="16" fill="#26292e" stroke="#15171a" stroke-width="3"/><text class="t-dev" x="104" y="46" text-anchor="middle">DENOISE</text><circle cx="104" cy="102" r="26" fill="#3d4249" stroke="#0e0f11" stroke-width="3"/><circle cx="98" cy="96" r="9" fill="#5a6069"/><path d="M66,102 a38,38 0 0 1 38,-38" fill="none" stroke="#e8590c" stroke-width="4" opacity=".8" transform="rotate(-20 104 102)"/><path d="M54,102 a50,50 0 0 1 50,-50" fill="none" stroke="#e8590c" stroke-width="4" opacity=".8" transform="rotate(-20 104 102)"/><line x1="214" y1="150" x2="140" y2="118" stroke="#e8590c" stroke-width="8" marker-end="url(#ab)"/></svg><span class="sarr">→</span><svg class="art" viewBox="0 0 240 132" style="width:24mm" role="img" aria-label="状态灯"><rect x="4" y="4" width="232" height="84" rx="14" fill="#26292e" stroke="#15171a" stroke-width="3"/><circle cx="50" cy="46" r="28" fill="#ffffff" opacity=".28"/><circle cx="50" cy="46" r="15" fill="#ffffff" stroke="#c9ccd1" stroke-width="2"/><circle cx="120" cy="46" r="15" fill="#4a5059"/><circle cx="190" cy="46" r="28" fill="#ffffff" opacity=".28"/><circle cx="190" cy="46" r="15" fill="#ffffff" stroke="#c9ccd1" stroke-width="2"/><text class="t-s" x="50" y="122" text-anchor="middle">收音</text><text class="t-s" x="120" y="122" text-anchor="middle">静音</text><text class="t-s" x="190" y="122" text-anchor="middle">降噪</text></svg></div><div class="strip"><svg class="art" viewBox="0 0 280 180" style="width:21mm" role="img" aria-label="MODE 拨杆位置"><rect x="4" y="4" width="272" height="172" rx="16" fill="#26292e" stroke="#15171a" stroke-width="3"/><text class="t-dev" x="140" y="42" text-anchor="middle">MODE</text><rect x="50" y="56" width="180" height="40" rx="7" fill="#101114"/><rect x="118" y="60" width="44" height="32" rx="5" fill="#9aa1ab"/><path d="M78.0,108.0 L79.4,108.0 L80.8,108.2 L82.2,108.4 L83.5,108.8 L84.8,109.2 L86.1,109.7 L87.4,110.3 L88.6,111.0 L89.8,111.8 L90.9,112.7 L91.9,113.6 L92.9,114.6 L93.8,115.7 L94.6,116.8 L95.3,118.0 L96.0,119.2 L96.5,120.5 L97.0,121.8 L97.4,123.2 L97.7,124.5 L97.9,125.9 L98.0,127.3 L98.0,128.7 L97.9,130.1 L97.7,131.5 L97.4,132.8 L97.0,134.2 L96.5,135.5 L96.0,136.8 L95.3,138.0 L94.6,139.2 L93.8,140.3 L92.9,141.4 L91.9,142.4 L90.9,143.3 L89.8,144.2 L88.6,145.0 L87.4,145.7 L86.1,146.3 L84.8,146.8 L83.5,147.2 L82.2,147.6 L80.8,147.8 L79.4,148.0 L78.0,148.0 L76.6,148.0 L75.2,147.8 L73.8,147.6 L72.5,147.2 L71.2,146.8 L69.9,146.3 L68.6,145.7 L67.4,145.0 L66.2,144.2 L65.1,143.3 L64.1,142.4 L63.1,141.4 L62.2,140.3 L61.4,139.2 L60.7,138.0 L60.0,136.8 L59.5,135.5 L59.0,134.2 L58.6,132.8 L58.3,131.5 L58.1,130.1 L58.0,128.7 L58.0,127.3 L58.1,125.9 L58.3,124.5 L58.6,123.2 L59.0,121.8 L59.5,120.5 L60.0,119.2 L60.7,118.0 L61.4,116.8 L62.2,115.7 L63.1,114.6 L64.1,113.6 L65.1,112.7 L66.2,111.8 L67.4,111.0 L68.6,110.3 L69.9,109.7 L71.2,109.2 L72.5,108.8 L73.8,108.4 L75.2,108.2 L76.6,108.0 L78.0,108.0Z" fill="#ece8df"/><path d="M140.0,108.0 L141.4,108.1 L142.8,108.3 L144.1,108.7 L145.4,109.1 L146.6,109.8 L147.8,110.5 L148.8,111.4 L149.8,112.3 L150.6,113.4 L151.4,114.5 L151.9,115.6 L152.4,116.8 L152.7,118.1 L152.9,119.3 L153.0,120.5 L152.9,121.7 L152.7,122.9 L152.4,124.0 L152.1,125.0 L151.6,126.0 L151.0,126.8 L150.3,127.6 L149.6,128.3 L148.9,128.9 L148.1,129.4 L147.4,129.8 L146.6,130.1 L145.8,130.3 L145.0,130.5 L144.3,130.5 L143.7,130.5 L143.0,130.4 L142.5,130.2 L141.9,130.0 L141.5,129.8 L141.1,129.5 L140.8,129.3 L140.5,129.0 L140.4,128.8 L140.2,128.6 L140.1,128.4 L140.0,128.2 L140.0,128.1 L140.0,128.0 L140.0,128.0 L140.0,128.0 L140.0,128.1 L140.0,128.2 L139.9,128.4 L139.8,128.6 L139.6,128.8 L139.5,129.0 L139.2,129.3 L138.9,129.5 L138.5,129.8 L138.1,130.0 L137.5,130.2 L137.0,130.4 L136.3,130.5 L135.7,130.5 L135.0,130.5 L134.2,130.3 L133.4,130.1 L132.6,129.8 L131.9,129.4 L131.1,128.9 L130.4,128.3 L129.7,127.6 L129.0,126.8 L128.4,126.0 L127.9,125.0 L127.6,124.0 L127.3,122.9 L127.1,121.7 L127.0,120.5 L127.1,119.3 L127.3,118.1 L127.6,116.8 L128.1,115.6 L128.6,114.5 L129.4,113.4 L130.2,112.3 L131.2,111.4 L132.2,110.5 L133.4,109.8 L134.6,109.1 L135.9,108.7 L137.2,108.3 L138.6,108.1 L140.0,108.0Z" fill="#e8590c"/><path d="M202.0,108.0 L203.4,108.1 L204.8,108.3 L206.1,108.7 L207.4,109.2 L208.6,109.9 L209.7,110.7 L210.7,111.7 L211.6,112.7 L212.3,113.8 L212.9,115.0 L213.4,116.2 L213.7,117.4 L213.9,118.7 L213.9,119.9 L213.8,121.2 L213.6,122.4 L213.2,123.5 L212.7,124.5 L212.1,125.5 L211.4,126.3 L210.6,127.1 L209.8,127.7 L208.9,128.2 L208.0,128.6 L207.0,128.9 L206.1,129.0 L205.2,129.1 L204.4,129.0 L203.6,128.8 L202.8,128.5 L202.2,128.1 L202.4,128.3 L202.9,128.8 L203.3,129.3 L203.5,129.8 L203.7,130.4 L203.8,130.9 L203.8,131.4 L203.7,131.9 L203.6,132.3 L203.3,132.7 L203.1,133.0 L202.7,133.2 L202.4,133.3 L202.0,133.4 L201.6,133.3 L201.3,133.2 L200.9,133.0 L200.7,132.7 L200.4,132.3 L200.3,131.9 L200.2,131.4 L200.2,130.9 L200.3,130.4 L200.5,129.8 L200.7,129.3 L201.1,128.8 L201.6,128.3 L201.8,128.1 L201.2,128.5 L200.4,128.8 L199.6,129.0 L198.8,129.1 L197.9,129.0 L197.0,128.9 L196.0,128.6 L195.1,128.2 L194.2,127.7 L193.4,127.1 L192.6,126.3 L191.9,125.5 L191.3,124.5 L190.8,123.5 L190.4,122.4 L190.2,121.2 L190.1,119.9 L190.1,118.7 L190.3,117.4 L190.6,116.2 L191.1,115.0 L191.7,113.8 L192.4,112.7 L193.3,111.7 L194.3,110.7 L195.4,109.9 L196.6,109.2 L197.9,108.7 L199.2,108.3 L200.6,108.1 L202.0,108.0Z" fill="#ece8df"/><text class="t-dev-s" x="40" y="168">前</text><text class="t-dev-s" x="226" y="168">后</text></svg><span class="lbl2">MODE 拨到中间</span></div>
+    <ul class="flow">
+      <li>按一下 <span class="key">DENOISE</span>，右边的白灯亮了，就是降噪开了。你不说话时，键盘声、风扇声会小很多。</li>
+      <li>再把 <span class="key">MODE</span> 拨到中间（心形），让键盘在麦克风的后面或旁边，别放在海绵头前面。</li>
+    </ul>
+  </div>
+  <div class="scene">
+    <h3>朋友说你声音太小，或者太大、破音</h3><div class="strip"><svg class="art" viewBox="0 0 469 70" style="width:36mm" role="img" aria-label="电平灯"><rect x="4" y="4" width="461" height="62" rx="12" fill="#26292e" stroke="#15171a" stroke-width="3"/><rect x="16" y="16" width="30" height="38" rx="4" fill="#35c463"/><rect x="53" y="16" width="30" height="38" rx="4" fill="#35c463"/><rect x="90" y="16" width="30" height="38" rx="4" fill="#35c463"/><rect x="127" y="16" width="30" height="38" rx="4" fill="#35c463"/><rect x="164" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="201" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="238" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="275" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="312" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="349" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="386" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="423" y="16" width="30" height="38" rx="4" fill="#4a5059"/></svg><span class="sarr">→</span><svg class="art" viewBox="0 0 240 190" style="width:21mm" role="img" aria-label="GAIN 顺时针拧，声音变大"><defs><marker id="ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8590c"/></marker></defs><rect x="4" y="4" width="232" height="182" rx="16" fill="#26292e" stroke="#15171a" stroke-width="3"/><circle cx="120" cy="92" r="38" fill="#4b5058" stroke="#0e0f11" stroke-width="3"/><line x1="150.0" y1="92.0" x2="158.0" y2="92.0" stroke="#2c3036" stroke-width="3"/><line x1="149.0" y1="99.8" x2="156.7" y2="101.8" stroke="#2c3036" stroke-width="3"/><line x1="146.0" y1="107.0" x2="152.9" y2="111.0" stroke="#2c3036" stroke-width="3"/><line x1="141.2" y1="113.2" x2="146.9" y2="118.9" stroke="#2c3036" stroke-width="3"/><line x1="135.0" y1="118.0" x2="139.0" y2="124.9" stroke="#2c3036" stroke-width="3"/><line x1="127.8" y1="121.0" x2="129.8" y2="128.7" stroke="#2c3036" stroke-width="3"/><line x1="120.0" y1="122.0" x2="120.0" y2="130.0" stroke="#2c3036" stroke-width="3"/><line x1="112.2" y1="121.0" x2="110.2" y2="128.7" stroke="#2c3036" stroke-width="3"/><line x1="105.0" y1="118.0" x2="101.0" y2="124.9" stroke="#2c3036" stroke-width="3"/><line x1="98.8" y1="113.2" x2="93.1" y2="118.9" stroke="#2c3036" stroke-width="3"/><line x1="94.0" y1="107.0" x2="87.1" y2="111.0" stroke="#2c3036" stroke-width="3"/><line x1="91.0" y1="99.8" x2="83.3" y2="101.8" stroke="#2c3036" stroke-width="3"/><line x1="90.0" y1="92.0" x2="82.0" y2="92.0" stroke="#2c3036" stroke-width="3"/><line x1="91.0" y1="84.2" x2="83.3" y2="82.2" stroke="#2c3036" stroke-width="3"/><line x1="94.0" y1="77.0" x2="87.1" y2="73.0" stroke="#2c3036" stroke-width="3"/><line x1="98.8" y1="70.8" x2="93.1" y2="65.1" stroke="#2c3036" stroke-width="3"/><line x1="105.0" y1="66.0" x2="101.0" y2="59.1" stroke="#2c3036" stroke-width="3"/><line x1="112.2" y1="63.0" x2="110.2" y2="55.3" stroke="#2c3036" stroke-width="3"/><line x1="120.0" y1="62.0" x2="120.0" y2="54.0" stroke="#2c3036" stroke-width="3"/><line x1="127.8" y1="63.0" x2="129.8" y2="55.3" stroke="#2c3036" stroke-width="3"/><line x1="135.0" y1="66.0" x2="139.0" y2="59.1" stroke="#2c3036" stroke-width="3"/><line x1="141.2" y1="70.8" x2="146.9" y2="65.1" stroke="#2c3036" stroke-width="3"/><line x1="146.0" y1="77.0" x2="152.9" y2="73.0" stroke="#2c3036" stroke-width="3"/><line x1="149.0" y1="84.2" x2="156.7" y2="82.2" stroke="#2c3036" stroke-width="3"/><circle cx="120" cy="92" r="22" fill="#6a7079"/><path d="M61.7,70.8 A62,62 0 0 1 173.7,61.0" fill="none" stroke="#e8590c" stroke-width="8" marker-end="url(#ak)"/><text class="t-acc" x="202" y="118" text-anchor="middle">变大</text><text class="t-dev" x="120" y="174" text-anchor="middle">GAIN</text></svg><span class="sarr">→</span><svg class="art" viewBox="0 0 469 70" style="width:36mm" role="img" aria-label="电平灯"><rect x="4" y="4" width="461" height="62" rx="12" fill="#26292e" stroke="#15171a" stroke-width="3"/><rect x="16" y="16" width="30" height="38" rx="4" fill="#35c463"/><rect x="53" y="16" width="30" height="38" rx="4" fill="#35c463"/><rect x="90" y="16" width="30" height="38" rx="4" fill="#35c463"/><rect x="127" y="16" width="30" height="38" rx="4" fill="#35c463"/><rect x="164" y="16" width="30" height="38" rx="4" fill="#35c463"/><rect x="201" y="16" width="30" height="38" rx="4" fill="#35c463"/><rect x="238" y="16" width="30" height="38" rx="4" fill="#f5c400"/><rect x="275" y="16" width="30" height="38" rx="4" fill="#f5c400"/><rect x="312" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="349" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="386" y="16" width="30" height="38" rx="4" fill="#4a5059"/><rect x="423" y="16" width="30" height="38" rx="4" fill="#4a5059"/></svg></div>
+    <ul class="flow">
+      <li>一边正常说话，一边看电平灯。只亮绿色就把 <span class="key">GAIN</span> 拧大；老是亮红灯就拧小。让它跳到黄色就对了。</li>
+      <li>电脑里的麦克风音量保持 100，大小都用 <span class="key">GAIN</span> 调。</li>
+    </ul>
+  </div>
+  <div class="scene">
+    <h3>朋友说听到了他们自己的回声</h3><div class="strip"><svg class="art" viewBox="0 0 120 120" style="width:15mm" role="img" aria-label="音箱"><g fill="none" stroke="#3a3f47" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="14" width="56" height="92" rx="8"/><circle cx="48" cy="72" r="16"/><circle cx="48" cy="34" r="7"/><path d="M88,46 a18,18 0 0 1 0,28 M98,36 a32,32 0 0 1 0,48" stroke="#e8590c"/></g></svg><span class="sarr">→</span><svg class="art" viewBox="0 0 120 120" style="width:15mm" role="img" aria-label="戴耳机"><g fill="none" stroke="#3a3f47" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M22,78 v-14 a38,38 0 0 1 76,0 v14"/><rect x="14" y="70" width="20" height="34" rx="7"/><rect x="86" y="70" width="20" height="34" rx="7"/></g></svg></div>
+    <ul class="flow">
+      <li>这是你音箱里的声音被麦克风录进去了。戴上耳机就好。</li>
+      <li>不想戴耳机：<span class="key">MODE</span> 拨到中间，让麦克风的后面对着音箱。</li>
+    </ul>
+  </div>
+  <div class="scene">
+    <h3>用完了</h3><div class="strip"><svg class="art" viewBox="0 0 260 170" style="width:23mm" role="img" aria-label="POWER 开关拨到○"><defs><marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8590c"/></marker></defs><rect x="4" y="4" width="252" height="162" rx="16" fill="#26292e" stroke="#15171a" stroke-width="3"/><text class="t-dev" x="130" y="44" text-anchor="middle">POWER</text><rect x="66" y="60" width="128" height="40" rx="7" fill="#101114"/><rect x="142" y="64" width="46" height="32" rx="5" fill="#9aa1ab"/><circle cx="92" cy="134" r="11" fill="#ece8df"/><circle cx="168" cy="134" r="10" fill="none" stroke="#ece8df" stroke-width="3.5"/><line x1="70" y1="80" x2="140" y2="80" stroke="#e8590c" stroke-width="7" marker-end="url(#ap)"/></svg><span class="sarr">→</span><svg class="art" viewBox="0 0 240 132" style="width:24mm" role="img" aria-label="状态灯"><rect x="4" y="4" width="232" height="84" rx="14" fill="#26292e" stroke="#15171a" stroke-width="3"/><circle cx="50" cy="46" r="15" fill="#4a5059"/><circle cx="120" cy="46" r="15" fill="#4a5059"/><circle cx="190" cy="46" r="15" fill="#4a5059"/><text class="t-s" x="50" y="122" text-anchor="middle">收音</text><text class="t-s" x="120" y="122" text-anchor="middle">静音</text><text class="t-s" x="190" y="122" text-anchor="middle">降噪</text></svg></div>
+    <ul class="flow">
+      <li>把 <span class="key">POWER</span> 拨到 ○ 就行。不用先静音，线也可以一直插着。下次打开时又是静音的，记得先按一下 <span class="key">MUTE</span>。</li>
+    </ul>
   </div>
 </section>
 
-<!-- 第 8 章 -->
-<section class="chapter" id="care">
+<section class="chapter" id="pc">
+  <p class="ch">第 7 章</p>
+  <h2>电脑上的设置</h2>
+  <div class="pcrow"><div><h3>Windows</h3><p>“设置 → 系统 → 声音 → 输入”，选“麦克风 (USB Gaming Mic)”，音量拉到 100。还是没声音的话，打开“设置 → 隐私和安全性 → 麦克风”，把“麦克风访问权限”和“让应用访问麦克风”都打开。</p></div><div class="mock"><svg class="art" viewBox="0 0 600 380" style="width:72mm" role="img" aria-label="Windows 声音设置示意：输入里选 USB Gaming Mic，音量 100"><rect x="3" y="3" width="594" height="374" rx="12" fill="#ffffff" stroke="#c3c8cf" stroke-width="3"/><path d="M3,15 a12,12 0 0 1 12,-12 H585 a12,12 0 0 1 12,12 V46 H3 Z" fill="#eef0f3"/><text class="t-ui-s" x="22" y="32">设置</text><g stroke="#7a828e" stroke-width="3"><line x1="480" y1="25" x2="495" y2="25"/><rect x="515" y="17" width="15" height="15" fill="none"/><path d="M555,17 l15,15 M570,17 l-15,15"/></g><text class="t-ui-b" x="30" y="86">系统 › 声音</text><text class="t-ui-s" x="30" y="126">输入</text><rect x="30" y="138" width="540" height="64" rx="8" fill="#eaf1fa" stroke="#1f5fa8" stroke-width="3"/><g transform="translate(62.0 172.0) scale(1.100)" fill="none" stroke="#1f5fa8" stroke-width="3.2" stroke-linecap="round"><rect x="-5" y="-14" width="10" height="17" rx="5"/><path d="M-10,-2 a10,10 0 0 0 20,0"/><path d="M0,8 v6"/></g><text class="t-ui-b" x="90" y="164">麦克风</text><text class="t-ui-s" x="90" y="190">USB Gaming Mic</text><g><rect x="430" y="151" width="106" height="38" rx="19" fill="#e8590c"/><text class="t-tag" x="483" y="178" text-anchor="middle">选这个</text></g><rect x="30" y="210" width="540" height="56" rx="8" fill="#ffffff" stroke="#dfe3e8" stroke-width="2"/><g transform="translate(62.0 240.0) scale(1.100)" fill="none" stroke="#9aa1ab" stroke-width="3.2" stroke-linecap="round"><rect x="-5" y="-14" width="10" height="17" rx="5"/><path d="M-10,-2 a10,10 0 0 0 20,0"/><path d="M0,8 v6"/></g><text class="t-ui" x="90" y="236">麦克风阵列</text><text class="t-ui-s" x="90" y="258">电脑自带的</text><text class="t-ui" x="30" y="300">音量</text><rect x="30" y="322" width="400" height="8" rx="4" fill="#d5d9df"/><rect x="30" y="322" width="400" height="8" rx="4" fill="#1f5fa8"/><circle cx="430" cy="326" r="12" fill="#1f5fa8" stroke="#fff" stroke-width="3"/><text class="t-ui-b" x="450" y="334">100</text></svg></div></div>
+  <div class="pcrow"><div><h3>Discord</h3><p>点左下角麦克风图标旁边的小箭头，在“输入设备”里选“USB Gaming Mic”，再把“输入音量”拉到最右。</p><p>选“Windows 默认”也可以，只要 Windows 里已经选中了它（第 2 章第 4 步）。</p><p>想听听自己的声音，或者朋友说你声音忽大忽小：点同一个菜单最下面的“语音设置”，那里有测试按钮，还能把“自动增益控制”关掉。</p></div><div class="mock"><svg class="art" viewBox="0 0 640 470" style="width:72mm" role="img" aria-label="Discord 输入设备菜单示意：点左下角麦克风旁的小箭头，输入设备选 USB Gaming Mic，输入音量拉到最右"><rect x="2" y="2" width="636" height="466" rx="14" fill="#1e1f22"/><rect x="20" y="20" width="330" height="330" rx="12" fill="#2b2d31" stroke="#3a3c42" stroke-width="2"/><rect x="32" y="32" width="306" height="74" rx="8" fill="#3a3c42" stroke="#e8590c" stroke-width="4"/><text class="t-dk" x="48" y="64">输入设备</text><text class="t-dk-s" x="48" y="92">Windows 默认</text><path d="M314,58 l10,11 l-10,11" fill="none" stroke="#f2f3f5" stroke-width="4"/><text class="t-dk" x="48" y="146">输入配置文件</text><text class="t-dk-s" x="48" y="172">自定义</text><path d="M314,140 l10,11 l-10,11" fill="none" stroke="#a3a6ad" stroke-width="4"/><line x1="34" y1="196" x2="336" y2="196" stroke="#3a3c42" stroke-width="2"/><text class="t-dk" x="48" y="232">输入音量</text><rect x="48" y="256" width="270" height="8" rx="4" fill="#5d6af0"/><circle cx="318" cy="260" r="14" fill="#ffffff" stroke="#e8590c" stroke-width="4"/><line x1="34" y1="288" x2="336" y2="288" stroke="#3a3c42" stroke-width="2"/><g transform="translate(62 318)" fill="none" stroke="#a3a6ad"><circle r="15" stroke-width="6" stroke-dasharray="5.2 6.6"/><circle r="10" stroke-width="5"/></g><text class="t-dk" x="92" y="327">语音设置</text><rect x="358" y="20" width="268" height="270" rx="12" fill="#2b2d31" stroke="#3a3c42" stroke-width="2"/><text class="t-dk" x="382" y="64">Windows 默认</text><text class="t-dk-s" x="382" y="90">USB Gaming Mic</text><circle cx="594" cy="70" r="12" fill="none" stroke="#a3a6ad" stroke-width="3"/><rect x="368" y="116" width="248" height="72" rx="8" fill="#3a3c42" stroke="#e8590c" stroke-width="4"/><text class="t-dk" x="382" y="146" textLength="180" lengthAdjust="spacingAndGlyphs">USB Gaming Mic</text><text class="t-dk-s" x="382" y="172">麦克风</text><circle cx="594" cy="152" r="13" fill="#e8590c"/><circle cx="594" cy="152" r="5" fill="#fff"/><text class="t-dk" x="382" y="228">电脑自带的麦克风</text><text class="t-dk-s" x="382" y="254">麦克风</text><circle cx="594" cy="234" r="12" fill="none" stroke="#a3a6ad" stroke-width="3"/><rect x="20" y="372" width="330" height="76" rx="12" fill="#232428"/><g transform="translate(64.0 412.0) scale(1.300)" fill="none" stroke="#f2f3f5" stroke-width="3.2" stroke-linecap="round"><rect x="-5" y="-14" width="10" height="17" rx="5"/><path d="M-10,-2 a10,10 0 0 0 20,0"/><path d="M0,8 v6"/></g><circle cx="108" cy="410" r="22" fill="none" stroke="#e8590c" stroke-width="5"/><path d="M99,415 l9,-10 l9,10" fill="none" stroke="#f2f3f5" stroke-width="4"/><g fill="none" stroke="#f2f3f5" stroke-width="4"><path d="M150,420 v-6 a18,18 0 0 1 36,0 v6"/><rect x="146" y="414" width="9" height="14" rx="3"/><rect x="181" y="414" width="9" height="14" rx="3"/></g><text class="t-acc" x="370" y="420">先点这个小箭头</text><path d="M362,412 C300,412 190,452 132,424" fill="none" stroke="#e8590c" stroke-width="4"/></svg></div></div>
+  <h3>游戏</h3>
+  <p>在游戏设置的“语音”或“音频”里，把输入设备选成 USB Gaming Mic。只能选“默认”也没关系：在 Windows 里选中它以后，它就是默认的。</p>
+  <div class="pcrow"><div><h3>苹果电脑</h3><p>“系统设置 → 声音 → 输入”，选 USB Gaming Mic。</p></div><div class="mock"><svg class="art" viewBox="0 0 600 330" style="width:72mm" role="img" aria-label="苹果电脑声音设置示意：输入里选 USB Gaming Mic"><rect x="3" y="3" width="594" height="324" rx="12" fill="#ffffff" stroke="#c3c8cf" stroke-width="3"/><path d="M3,15 a12,12 0 0 1 12,-12 H585 a12,12 0 0 1 12,12 V46 H3 Z" fill="#eef0f3"/><text class="t-ui-s" x="22" y="32">系统设置</text><g stroke="#7a828e" stroke-width="3"><line x1="480" y1="25" x2="495" y2="25"/><rect x="515" y="17" width="15" height="15" fill="none"/><path d="M555,17 l15,15 M570,17 l-15,15"/></g><text class="t-ui-b" x="30" y="86">声音</text><rect x="30" y="102" width="240" height="40" rx="8" fill="#eef0f3"/><rect x="150" y="106" width="116" height="32" rx="6" fill="#ffffff" stroke="#c3c8cf" stroke-width="2"/><text class="t-ui-s" x="90" y="129" text-anchor="middle">输出</text><text class="t-ui-b" x="208" y="129" text-anchor="middle">输入</text><rect x="30" y="160" width="540" height="52" rx="8" fill="#eaf1fa" stroke="#1f5fa8" stroke-width="3"/><text class="t-ui-b" x="50" y="194">USB Gaming Mic</text><g><rect x="430" y="167" width="106" height="38" rx="19" fill="#e8590c"/><text class="t-tag" x="483" y="194" text-anchor="middle">选这个</text></g><rect x="30" y="218" width="540" height="48" rx="8" fill="#ffffff" stroke="#dfe3e8" stroke-width="2"/><text class="t-ui" x="50" y="250">电脑自带的麦克风</text></svg></div></div>
+</section>
+
+<section class="chapter" id="help">
   <p class="ch">第 8 章</p>
-  <h2>爱护它</h2>
-  <ul class="dots">
-    <li>别让它碰到水。喝水的杯子别放在它旁边。</li>
-    <li>别摔。底座有点沉，砸到脚会疼。</li>
-    <li>弯鹅颈就好。别转圈拧麦克风头，也别一直来回弯同一个地方。</li>
-    <li>海绵脏了，可以轻轻取下来用清水洗，完全晾干再套回去。</li>
-    <li>拔线时捏着插头拔，别拽线。</li>
-    <li>后面的小针孔，别用东西捅。</li>
-    <li>别拆开它。里面没有需要你动的东西，坏了就告诉我。</li>
-  </ul>
+  <h2>出问题怎么办</h2>
+  <div class="faq">
+    <div class="box ic"><svg class="art" viewBox="0 0 240 132" style="width:22mm" role="img" aria-label="状态灯"><rect x="4" y="4" width="232" height="84" rx="14" fill="#26292e" stroke="#15171a" stroke-width="3"/><circle cx="50" cy="46" r="15" fill="#4a5059"/><circle cx="120" cy="46" r="28" fill="#ff4336" opacity=".28"/><circle cx="120" cy="46" r="15" fill="#ff4336" stroke="#ff4336" stroke-width="2"/><circle cx="190" cy="46" r="15" fill="#4a5059"/><text class="t-s" x="50" y="122" text-anchor="middle">收音</text><text class="t-s" x="120" y="122" text-anchor="middle">静音</text><text class="t-s" x="190" y="122" text-anchor="middle">降噪</text></svg><div><p class="q">刚开机，朋友听不到我（红灯亮着）</p><p>每次开机都是静音的。按一下 <span class="key">MUTE</span>，等灯变成白色就好。</p></div></div>
+    <div class="box ic"><svg class="art" viewBox="0 0 240 132" style="width:22mm" role="img" aria-label="状态灯"><rect x="4" y="4" width="232" height="84" rx="14" fill="#26292e" stroke="#15171a" stroke-width="3"/><circle cx="50" cy="46" r="15" fill="#4a5059"/><circle cx="120" cy="46" r="15" fill="#4a5059"/><circle cx="190" cy="46" r="15" fill="#4a5059"/><text class="t-s" x="50" y="122" text-anchor="middle">收音</text><text class="t-s" x="120" y="122" text-anchor="middle">静音</text><text class="t-s" x="190" y="122" text-anchor="middle">降噪</text></svg><div><p class="q">灯一颗都不亮</p><p>线的两头插紧了吗？<span class="key">POWER</span> 拨到 ● 了吗？换个 USB 口或者换根线试试。</p></div></div>
+    <div class="box ic"><svg class="art" viewBox="0 0 240 132" style="width:22mm" role="img" aria-label="状态灯"><rect x="4" y="4" width="232" height="84" rx="14" fill="#26292e" stroke="#15171a" stroke-width="3"/><circle cx="50" cy="46" r="28" fill="#ffffff" opacity=".28"/><circle cx="50" cy="46" r="15" fill="#ffffff" stroke="#c9ccd1" stroke-width="2"/><circle cx="120" cy="46" r="15" fill="#4a5059"/><circle cx="190" cy="46" r="15" fill="#4a5059"/><text class="t-s" x="50" y="122" text-anchor="middle">收音</text><text class="t-s" x="120" y="122" text-anchor="middle">静音</text><text class="t-s" x="190" y="122" text-anchor="middle">降噪</text></svg><div><p class="q">白灯亮，电平灯也在跳，朋友还是听不到</p><p>麦克风是好的，问题在电脑这边：Windows 里选的是 USB Gaming Mic 吗？音量是不是被拉到 0 了？聊天软件或游戏里输入设备选对了吗？软件里是不是按了静音？麦克风权限打开了吗？</p></div></div>
+    <div class="box ic"><svg class="art" viewBox="0 0 120 120" style="width:16mm" role="img" aria-label="电脑"><g fill="none" stroke="#3a3f47" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="100" height="66" rx="6"/><path d="M44,104 h32 M60,80 v24"/><path d="M50,38 a10,10 0 1 1 14,9 c-4,2 -4,5 -4,9 M60,66 v1" stroke="#e8590c"/></g></svg><div><p class="q">电脑里找不到 USB Gaming Mic</p><p>先看底座的灯亮不亮。有的线只能充电，灯会亮但电脑认不出来，换一根线。直接插电脑，别插键盘或显示器上的口。</p></div></div>
+    <div class="box ic"><svg class="art" viewBox="0 0 120 120" style="width:16mm" role="img" aria-label="喷气声"><g fill="none" stroke="#3a3f47" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M14,60 c10,-14 26,-14 34,0 c-8,14 -24,14 -34,0 z"/><path d="M62,44 h40 M62,60 h48 M62,76 h40" stroke="#e8590c"/></g></svg><div><p class="q">有噗噗的喷气声</p><p>海绵套好了吗？把麦克风放到嘴的稍下方或斜前方，别正对着嘴吹气。</p></div></div>
+    <div class="box ic"><svg class="art" viewBox="0 0 120 120" style="width:16mm" role="img" aria-label="电脑关机"><g fill="none" stroke="#3a3f47" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="100" height="66" rx="6" fill="#3a3f47"/><path d="M44,104 h32 M60,80 v24"/><path d="M60,32 v14 M48,38 a17,17 0 1 0 24,0" stroke="#ece8df"/></g></svg><div><p class="q">电脑关机了，灯还亮着</p><p>有的电脑关机后 USB 口还有电。把 <span class="key">POWER</span> 拨到 ○ 就好。</p></div></div>
+    <div class="box ic"><svg class="art" viewBox="0 0 120 120" style="width:16mm" role="img" aria-label="游戏机"><g fill="none" stroke="#3a3f47" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M30,40 h60 a20,20 0 0 1 20,24 l-6,30 a10,10 0 0 1 -17,5 l-12,-14 h-30 l-12,14 a10,10 0 0 1 -17,-5 l-6,-30 a20,20 0 0 1 20,-24 z"/><path d="M36,60 v14 M29,67 h14"/><circle cx="82" cy="62" r="2"/><circle cx="90" cy="72" r="2"/><path d="M90,8 l24,24 M114,8 l-24,24" stroke="#c0392b"/></g></svg><div><p class="q">能插手机、PS5、Switch 吗？</p><p>它是为电脑做的，Windows 电脑上用过没问题。PS5 和 Switch 用不了。</p></div></div>
+  </div>
+  
 </section>
-
-<!-- 番外 -->
-<section class="chapter" id="secret">
-  <p class="ch">番外</p>
-  <h2>它为什么分得清前后</h2>
-  <figure>
-    <div class="art" data-fig="ears" role="img" aria-label="麦克风头里一前一后两只小耳朵。左边你的声音先到前耳朵，右后方音箱的声音先到后耳朵"></div>
-  </figure>
-  <ol class="legend">
-    <li><span><b>前耳朵</b>：藏在海绵里，靠前的那只。</span></li>
-    <li><span><b>后耳朵</b>：就在它后面，只隔大约 1 厘米。</span></li>
-    <li><span><b>你的声音</b>从前面来，先到前耳朵，再到后耳朵。</span></li>
-    <li><span><b>后面的声音</b>（比如音箱）先到后耳朵，再到前耳朵。</span></li>
-  </ol>
-  <p>麦克风里的小电脑会比较两只耳朵听到的声音，把从后面来的那部分减掉。所以，一定要让海绵头对着你。</p>
-</section>
-
-<footer class="end">
-  <p>祝你玩得开心。</p>
-</footer>
 
 </main>
-
-<script>
-(function(){
-  'use strict';
-  var R=Math.PI/180;
-  function f(n){return (Math.round(n*100)/100).toString();}
-  function wrap(vb,s){return '<svg viewBox="'+vb+'" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">'+s+'</svg>';}
-
-  /* ---------- 底座（单位 mm，按外壳 v14 的尺寸） ---------- */
-  var SPLIT=26.1;   /* 上盖和下壳的分界，离顶面 */
-  function body(w){
-    var h=41.5,r=1.4;
-    return '<rect class="d-low" x="0" y="0" width="'+w+'" height="'+h+'" rx="'+r+'"/>'+
-      '<path class="d-shell" d="M0,'+SPLIT+' V'+r+' Q0,0 '+r+',0 H'+f(w-r)+' Q'+w+',0 '+w+','+r+' V'+SPLIT+' Z"/>'+
-      '<rect x="0" y="0" width="'+w+'" height="'+h+'" rx="'+r+'" fill="url(#shade)"/>'+
-      '<line class="d-split" x1="0" y1="'+SPLIT+'" x2="'+w+'" y2="'+SPLIT+'"/>'+
-      '<rect class="d-edge" x="0" y="0" width="'+w+'" height="'+h+'" rx="'+r+'"/>';
-  }
-  function lbl(t,x,y){return '<text class="lbl" x="'+x+'" y="'+y+'" text-anchor="middle">'+t+'</text>';}
-  function mk(n,x,yT){
-    return '<line class="lead" x1="'+x+'" y1="-3.3" x2="'+x+'" y2="'+yT+'"/>'+
-      '<circle class="mk-c" cx="'+x+'" cy="-6" r="2.6"/>'+
-      '<text class="mk-t" x="'+x+'" y="-6" text-anchor="middle" dominant-baseline="central">'+n+'</text>';
-  }
-  function segCol(k){return k<6?'g':k<9?'y':k<11?'o':'r';}
-  function led(x,y,c){
-    var r='<rect class="'+(c?'led-'+c:'led-off')+'" x="'+f(x-.95)+'" y="'+f(y-1.15)+'" width="1.9" height="2.3" rx=".55"/>';
-    return c?'<circle class="glow-'+c+'" cx="'+f(x)+'" cy="'+f(y)+'" r="2.3"/>'+r:r;
-  }
-  function micIcon(cx,slash){
-    var s='<rect class="d-ink" x="'+f(cx-.55)+'" y="10.6" width="1.1" height="2.3" rx=".55"/>'+
-      '<path class="d-inks" stroke-width=".45" d="M'+f(cx-1.15)+',11.8 a1.15,1.15 0 0 0 2.3,0"/>'+
-      '<path class="d-inks" stroke-width=".45" d="M'+f(cx)+',13 V14.1 M'+f(cx-.95)+',14.35 H'+f(cx+.95)+'"/>';
-    if(slash) s+='<path class="d-inks" stroke-width=".45" stroke-linecap="round" d="M'+f(cx-1.4)+',10.7 L'+f(cx+1.4)+',14.5"/>';
-    return s;
-  }
-  function waveIcon(cx){
-    var x=cx-1.5;
-    return '<path class="d-inks" stroke-width=".45" stroke-linejoin="round" stroke-linecap="round" d="M'+f(x)+',12.6 l.3,-.9 l.3,1.8 l.3,-1.8 l.3,.9 q.45,-1.3 .9,0 t.9,0"/>';
-  }
-  function polarPts(a,Rr,cx,cy){
-    var p=[];
-    for(var i=0;i<=360;i+=3){
-      var th=i*R, r=Math.abs(a+(1-a)*Math.cos(th))*Rr, ang=th-90*R;
-      p.push([cx+r*Math.cos(ang),cy+r*Math.sin(ang)]);
-    }
-    return p;
-  }
-  function polyD(p){return 'M'+p.map(function(q){return f(q[0])+','+f(q[1]);}).join('L')+'Z';}
-  function polarIcon(cx,cy,a){
-    var p=polarPts(a,1,0,0), x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
-    p.forEach(function(q){x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1]);});
-    var sc=4.4/Math.max(x1-x0,y1-y0)*(a===1?.86:1), mx=(x0+x1)/2, my=(y0+y1)/2;
-    return '<path class="d-ink" d="'+polyD(p.map(function(q){return [(q[0]-mx)*sc+cx,(q[1]-my)*sc+cy];}))+'"/>';
-  }
-  function taperArc(cx,cy,r,a0,a1,w0,w1){
-    var N=48,o=[],n=[];
-    for(var i=0;i<=N;i++){
-      var t=i/N,a=(a0+(a1-a0)*t)*R,w=w0+(w1-w0)*t;
-      o.push([cx+(r+w/2)*Math.cos(a),cy+(r+w/2)*Math.sin(a)]);
-      n.push([cx+(r-w/2)*Math.cos(a),cy+(r-w/2)*Math.sin(a)]);
-    }
-    return '<path class="d-ink" d="'+polyD(o.concat(n.reverse()))+'"/>';
-  }
-  function arrowHead(cx,cy,r,a,L,hw){
-    a*=R;
-    var px=cx+r*Math.cos(a),py=cy+r*Math.sin(a),dx=-Math.sin(a),dy=Math.cos(a),nx=Math.cos(a),ny=Math.sin(a);
-    return '<polygon class="d-ink" points="'+f(px+dx*L)+','+f(py+dy*L)+' '+f(px+nx*hw)+','+f(py+ny*hw)+' '+f(px-nx*hw)+','+f(py-ny*hw)+'"/>';
-  }
-
-  /* 正面：65.8 × 41.5，从前面看 */
-  function front(o){
-    var st=o.status||'off',n=o.meter||0,h=o.hold||0,s=body(65.8);
-    s+='<rect class="d-win" x="13.8" y="5.1" width="7.1" height="3.9" rx=".5"/>';
-    s+='<rect class="d-win" x="24" y="5.1" width="29.9" height="3.9" rx=".5"/>';
-    var sx=[14.81,17.35,19.89],on=[st==='white',st==='red',!!o.nr&&st!=='off'],col=['w','r','w'];
-    for(var i=0;i<3;i++) s+=led(sx[i],7.05,on[i]?col[i]:'');
-    for(var k=0;k<12;k++) s+=led(24.98+k*2.54,7.05,(k<n||(h&&k===h-1))?segCol(k):'');
-    s+=micIcon(13,false)+micIcon(17.35,true)+waveIcon(21.6);
-    s+='<polygon class="d-ink" points="24.98,13.6 52.92,13.6 52.92,10.6"/>';
-    if(o.markers) s+=mk(1,17.35,4.6)+mk(2,38.95,4.6);
-    var vb=o.crop==='status'?'10.6 2.6 13.2 13.2':o.crop==='meter'?'22.6 3.4 33 11.2':o.markers?'-3 -10 71.8 54':'-1.5 -1.5 68.8 44.5';
-    return wrap(vb,s);
-  }
-
-  /* 右侧：90.8 × 41.5，左边是前面 */
-  function right(o){
-    var s=body(90.8),kx=21.6,ky=19.6;
-    s+=taperArc(kx,ky,7.7,150,362,.35,1.45)+arrowHead(kx,ky,7.7,362,2.6,1.5);
-    s+='<circle class="knob" cx="'+kx+'" cy="'+ky+'" r="5"/><circle class="knob-ring" cx="'+kx+'" cy="'+ky+'" r="4.25"/>'+
-       '<circle class="knob-top" cx="'+kx+'" cy="'+ky+'" r="3.2"/><line class="knob-mark" x1="'+kx+'" y1="'+f(ky-1)+'" x2="'+kx+'" y2="'+f(ky-3.9)+'"/>';
-    s+=lbl('GAIN',kx,32.2);
-    [[40.7,'DENOISE'],[55.25,'MUTE']].forEach(function(b){
-      s+='<circle class="hole" cx="'+b[0]+'" cy="22.5" r="2.1"/><circle class="btn" cx="'+b[0]+'" cy="22.5" r="1.6"/><circle class="btn-hi" cx="'+f(b[0]-.45)+'" cy="22.05" r=".45"/>';
-      s+=lbl(b[1],b[0],18.2);
-    });
-    var lx={front:69.5,mid:71.5,back:73.5}[o.lever||'mid'];
-    s+='<rect class="pocket" x="66.3" y="21" width="10.4" height="4.8" rx=".9"/><rect class="slot" x="68.1" y="22" width="6.8" height="2.8" rx=".4"/>'+
-       '<rect class="lever" x="'+f(lx-1)+'" y="21.8" width="2" height="3.2" rx=".4"/>';
-    s+=lbl('MODE',71.5,18.2);
-    s+=polarIcon(64.7,30,1)+polarIcon(71.5,30,.5)+polarIcon(78.3,30.6,.37);
-    if(o.hl==='mute') s+='<circle class="hl" cx="55.25" cy="22.5" r="3.4"/>';
-    if(o.hl==='denoise') s+='<circle class="hl" cx="40.7" cy="22.5" r="3.4"/>';
-    if(o.markers) s+=mk(1,kx,10.6)+mk(2,40.7,14.4)+mk(3,55.25,14.4)+mk(4,71.5,14.4);
-    return wrap(o.vb||(o.markers?'-3 -10 96.8 54':'-1.5 -1.5 93.8 44.5'),s);
-  }
-
-  /* 后面：65.8 × 41.5，从后面看（底座的右侧在左边） */
-  function back(o){
-    var s=body(65.8),lx=o.power==='off'?20.5:18.5;
-    s+=lbl('POWER',19.5,18.2);
-    s+='<rect class="pocket" x="15.5" y="21" width="8" height="4.8" rx=".9"/><rect class="slot" x="17.1" y="22" width="4.8" height="2.8" rx=".4"/>'+
-       '<rect class="lever" x="'+f(lx-1)+'" y="21.8" width="2" height="3.2" rx=".4"/>';
-    s+='<circle class="d-ink" cx="16.3" cy="29.2" r="1.3"/><circle class="d-inks" stroke-width=".55" cx="22.7" cy="29.2" r="1.05"/>';
-    s+='<rect class="hole" x="26" y="20.5" width="12.8" height="7.2" rx="1.6"/><rect class="usbc" x="27.93" y="22.47" width="8.94" height="3.26" rx="1.63"/>'+
-       '<rect class="usbc-t" x="29.7" y="23.65" width="5.4" height=".9" rx=".3"/>';
-    s+='<circle class="pin" cx="41.7" cy="25.4" r=".8"/>';
-    if(o.push) s+='<path class="hl-arrow" d="M23,33.2 H15.6 M17.4,31.9 L15.6,33.2 L17.4,34.5"/>';
-    if(o.markers) s+=mk(1,19.5,14.4)+mk(2,32.4,19.6)+mk(3,41.7,23.6);
-    return wrap(o.vb||(o.markers?'-3 -10 71.8 54':'-1.5 -1.5 68.8 44.5'),s);
-  }
-
-  /* 顶面：从上往下看，正面在下 */
-  function top(o){
-    var W=65.8,H=90.8,s='';
-    s+='<rect class="knob" x="64" y="64.2" width="9.8" height="10" rx="1.6"/>';
-    s+='<rect class="btn" x="64.8" y="48.4" width="2.4" height="3.4" rx=".6"/><rect class="btn" x="64.8" y="33.85" width="2.4" height="3.4" rx=".6"/>';
-    s+='<rect class="lever" x="64.8" y="18.3" width="2.6" height="2" rx=".4"/>';
-    s+='<rect class="lever" x="45.3" y="-1.6" width="2" height="2.6" rx=".4"/>';
-    s+='<rect class="d-shell" x="0" y="0" width="'+W+'" height="'+H+'" rx="4"/><rect class="d-edge" x="0" y="0" width="'+W+'" height="'+H+'" rx="4"/>';
-    s+='<circle class="hole" cx="32.9" cy="45.4" r="5.25"/><circle class="gn-top" cx="32.9" cy="45.4" r="4.4"/>';
-    s+='<text class="tv-t" x="32.9" y="98.6" text-anchor="middle">正面：灯朝着你</text>';
-    s+='<text class="tv-t" transform="translate(80.2 45.4) rotate(90)" text-anchor="middle">右侧：旋钮和按键</text>';
-    var vb='-4 -11 90 116';
-    if(o.cable){
-      s+='<path class="cable" d="M33.4,-9 C33.4,-22 36,-28 48,-31"/><rect class="plug" x="30" y="-10.5" width="6.8" height="10.2" rx="1.4"/>';
-      s+='<text class="tv-t" x="50" y="-29.6">接电脑</text>';
-      vb='-4 -40 90 145';
-    } else {
-      s+='<text class="tv-t" x="32.9" y="-5" text-anchor="middle">后面：电源和插口</text>';
-    }
-    return wrap(vb,s);
-  }
-
-  /* 12 颗电平灯放大 */
-  function meter(o){
-    var n=o.lit||0,h=o.hold||0,P=9,Wd=6.4,Hd=9,s='';
-    s+='<rect class="d-win" x="-2.6" y="0" width="'+f(11*P+Wd+5.2)+'" height="'+(Hd+5)+'" rx="2"/>';
-    for(var k=0;k<12;k++){
-      var x=k*P,c=segCol(k),on=k<n||(h&&k===h-1);
-      var lit='<circle class="glow-'+c+'" cx="'+f(x+Wd/2)+'" cy="'+f(2.5+Hd/2)+'" r="7"/><rect class="led-'+c+'" x="'+x+'" y="2.5" width="'+Wd+'" height="'+Hd+'" rx="1.6"/>';
-      var off='<rect class="led-off" x="'+x+'" y="2.5" width="'+Wd+'" height="'+Hd+'" rx="1.6"/>';
-      s+=on?lit:off;
-    }
-    var vb='-4 -1.5 113 17';
-    if(o.zones){
-      [[0,5,'g','小声'],[6,8,'y','刚刚好'],[9,10,'o','有点大'],[11,11,'r','太大']].forEach(function(z){
-        var x0=z[0]*P,x1=z[1]*P+Wd;
-        s+='<path class="zone-'+z[2]+'" d="M'+x0+','+(Hd+8)+' v2.2 H'+x1+' v-2.2"/>';
-        s+='<text class="zt" x="'+f((x0+x1)/2)+'" y="'+(Hd+17)+'" text-anchor="middle">'+z[3]+'</text>';
-      });
-      vb='-4 -1.5 113 29';
-    }
-    return wrap(vb,s);
-  }
-
-  /* 指向图：从上往下看，麦克风在中间、朝上，你在上面 */
-  function polar(o){
-    var a=o.a,s='';
-    s+='<path class="pz" d="'+polyD(polarPts(a,58,0,0))+'"/>';
-    /* 你（从上面看的头和肩） */
-    s+='<g transform="translate(0 -71)"><ellipse class="p-body" cx="0" cy="-4" rx="22" ry="8"/><circle class="p-skin" cx="0" cy="0" r="10"/>'+
-       '<path class="p-hair" d="M-10,0 A10,10 0 0 1 10,0 Q0,-4 -10,0 Z"/><circle class="p-skin" cx="0" cy="10" r="2.6"/></g>';
-    s+='<text class="ptxt" x="14" y="-69">你</text>';
-    /* 麦克风 */
-    s+='<path class="gn" style="stroke-width:3.4" d="M0,20 C0,30 0,36 0,44"/>';
-    s+='<rect class="m-shell" style="stroke-width:.8" x="-4.6" y="-2" width="9.2" height="23" rx="1.5"/><rect class="m-foam" x="-4.8" y="-13" width="9.6" height="13" rx="4"/>';
-    /* 键盘：右后方 */
-    s+='<g transform="translate(39 28) rotate(-20)"><rect class="obj" x="-9" y="-4" width="18" height="8" rx="1.5"/>';
-    for(var i=0;i<5;i++) s+='<rect class="obj-d" x="'+(-7.2+i*3.1)+'" y="-2.2" width="2" height="1.6" rx=".3"/>';
-    s+='<rect class="obj-d" x="-5" y=".6" width="10" height="1.6" rx=".3"/></g>';
-    s+='<text class="ptxt" x="39" y="44" text-anchor="middle">键盘</text>';
-    /* 音箱：正后方 */
-    s+='<rect class="obj" x="-6" y="48" width="12" height="15" rx="1.8"/><circle class="obj-d" cx="0" cy="57.5" r="3.2"/><circle class="obj-d" cx="0" cy="51.6" r="1.2"/>';
-    s+='<text class="ptxt" x="10" y="58">音箱</text>';
-    return wrap('-62 -88 124 156',s);
-  }
-
-  /* ---------- 人和麦克风（单位约等于像素，1 厘米 ≈ 5.5） ---------- */
-  function person(x,y){
-    return '<g transform="translate('+x+' '+y+')">'+
-      '<path class="p-body" d="M-78,200 C-78,118 -42,84 0,80 C42,84 78,118 78,200 Z"/>'+
-      '<rect class="p-skin" x="-13" y="38" width="26" height="46" rx="8"/>'+
-      '<circle class="p-skin" cx="0" cy="0" r="50"/>'+
-      '<path class="p-skin" d="M46,-6 L59,10 L46,15 Z"/>'+
-      '<path class="p-hair" d="M-50,10 C-58,-44 -8,-66 24,-53 C42,-46 52,-31 50,-16 C34,-27 8,-29 -12,-21 C-28,-13 -37,4 -38,24 Z"/>'+
-      '<circle class="p-eye" cx="26" cy="-6" r="4.6"/>'+
-      '<path class="p-line" d="M30,25 Q38,31 45,24"/>'+
-      '</g>';
-  }
-  function micHead(tip,dir){
-    return '<g transform="translate('+f(tip[0])+' '+f(tip[1])+') rotate('+dir+')">'+
-      '<path class="m-shell" d="M36,-17 H86 L100,-14.5 V14.5 L86,17 H36 Z"/>'+
-      '<rect class="m-foam" x="0" y="-17" width="40" height="34" rx="14"/>'+
-      '<rect x="0" y="-17" width="40" height="34" rx="14" fill="url(#foamTex)"/>'+
-      '</g>';
-  }
-  function baseSide(x,y,sc){
-    var w=90.8*sc,h=41.5*sc,sp=SPLIT*sc,r=2*sc;
-    return '<rect class="d-low" x="'+x+'" y="'+y+'" width="'+f(w)+'" height="'+f(h)+'" rx="'+r+'"/>'+
-      '<path class="d-shell" d="M'+x+','+f(y+sp)+' V'+f(y+r)+' Q'+x+','+y+' '+f(x+r)+','+y+' H'+f(x+w-r)+' Q'+f(x+w)+','+y+' '+f(x+w)+','+f(y+r)+' V'+f(y+sp)+' Z"/>'+
-      '<rect x="'+x+'" y="'+y+'" width="'+f(w)+'" height="'+f(h)+'" rx="'+r+'" fill="url(#shade)"/>'+
-      '<line class="sc-edge" x1="'+x+'" y1="'+f(y+sp)+'" x2="'+f(x+w)+'" y2="'+f(y+sp)+'"/>'+
-      '<rect class="sc-edge" x="'+x+'" y="'+y+'" width="'+f(w)+'" height="'+f(h)+'" rx="'+r+'"/>';
-  }
-  function smk(n,x,y,tx,ty){
-    return '<line class="slead" x1="'+x+'" y1="'+y+'" x2="'+tx+'" y2="'+ty+'"/><circle class="smk-c" cx="'+x+'" cy="'+y+'" r="11"/>'+
-      '<text class="smk-t" x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="central">'+n+'</text>';
-  }
-  function scene(o){
-    var P=[110,150],mouth=[150,177],tip,dir;
-    if(o.pose==='side'){tip=[222,120];dir=90;}
-    else if(o.pose==='far'){tip=[309.4,134.3];dir=-15;}
-    else {tip=[203,162];dir=-15;}
-    var L=100,back=[tip[0]+L*Math.cos(dir*R),tip[1]+L*Math.sin(dir*R)],s='';
-    s+=person(P[0],P[1]);
-    if(o.base) s+='<rect class="sc-desk" x="-20" y="330" width="600" height="16"/>';
-    var gp;
-    if(o.base){
-      var c2=[back[0]+70*Math.cos(dir*R),back[1]+70*Math.sin(dir*R)];
-      gp='M432,264 C432,124 '+f(c2[0])+','+f(c2[1])+' '+f(back[0])+','+f(back[1]);
-    } else {
-      var c1=[back[0]+55*Math.cos(dir*R),back[1]+55*Math.sin(dir*R)];
-      gp='M'+f(back[0])+','+f(back[1])+' C'+f(c1[0])+','+f(c1[1])+' '+f(c1[0]+12)+','+f(c1[1]+70)+' '+f(c1[0]+16)+',420';
-    }
-    s+='<path class="gn" d="'+gp+'"/><path class="gn-rib" d="'+gp+'"/>';
-    if(o.base) s+=baseSide(359,264,1.6);
-    s+=micHead(tip,dir);
-    var ph=Math.atan2(tip[1]-mouth[1],tip[0]-mouth[0]);
-    if(o.waves){
-      [14,25,36].forEach(function(r,i){
-        var a0=ph-28*R,a1=ph+28*R;
-        s+='<path class="wave" style="opacity:'+(1-i*.25)+'" d="M'+f(mouth[0]+r*Math.cos(a0))+','+f(mouth[1]+r*Math.sin(a0))+' A'+r+','+r+' 0 0 1 '+f(mouth[0]+r*Math.cos(a1))+','+f(mouth[1]+r*Math.sin(a1))+'"/>';
-      });
-    }
-    if(o.dist){
-      var nx=-Math.sin(ph),ny=Math.cos(ph),off=30;
-      var A=[mouth[0]+nx*off,mouth[1]+ny*off],B=[tip[0]+nx*off,tip[1]+ny*off];
-      s+='<line class="dist" x1="'+f(mouth[0])+'" y1="'+f(mouth[1])+'" x2="'+f(A[0])+'" y2="'+f(A[1])+'" style="stroke-dasharray:2 3;stroke-width:1.2"/>';
-      s+='<line class="dist" x1="'+f(tip[0])+'" y1="'+f(tip[1])+'" x2="'+f(B[0])+'" y2="'+f(B[1])+'" style="stroke-dasharray:2 3;stroke-width:1.2"/>';
-      s+='<line class="dist" x1="'+f(A[0])+'" y1="'+f(A[1])+'" x2="'+f(B[0])+'" y2="'+f(B[1])+'" marker-start="url(#arr)" marker-end="url(#arr)"/>';
-      var M=[(A[0]+B[0])/2+nx*22,(A[1]+B[1])/2+ny*22];
-      s+='<text class="dist-t" x="'+f(M[0])+'" y="'+f(M[1])+'" text-anchor="middle">'+o.dist+'</text>';
-    }
-    if(o.markers){
-      s+=smk(1,206,118,219,146);
-      s+=smk(2,276,100,270,128);
-      s+=smk(3,454,150,413,158);
-      s+=smk(4,492,230,476,264);
-    }
-    return wrap(o.vb||'0 80 520 268',s);
-  }
-
-  /* 番外：两只耳朵 */
-  function ears(){
-    var tip=[118,74],s='';
-    s+='<path class="gn" d="M218,74 C262,74 274,96 280,150"/><path class="gn-rib" d="M218,74 C262,74 274,96 280,150"/>';
-    s+=micHead(tip,0);
-    s+='<circle class="ear" cx="130" cy="74" r="5"/><circle class="ear" cx="146" cy="74" r="5"/>';
-    /* 你的声音：从左边来 */
-    [16,28,40].forEach(function(r,i){
-      var c=[44,74],a0=-30*R,a1=30*R;
-      s+='<path class="wave" style="opacity:'+(1-i*.25)+'" d="M'+f(c[0]+r*Math.cos(a0))+','+f(c[1]+r*Math.sin(a0))+' A'+r+','+r+' 0 0 1 '+f(c[0]+r*Math.cos(a1))+','+f(c[1]+r*Math.sin(a1))+'"/>';
-    });
-    /* 后面的声音：从右上方来 */
-    var src=[352,22],ph=Math.atan2(74-src[1],150-src[0]);
-    [22,34,46].forEach(function(r,i){
-      var a0=ph-26*R,a1=ph+26*R;
-      s+='<path class="wave" style="opacity:'+(.75-i*.2)+';stroke-dasharray:5 4" d="M'+f(src[0]+r*Math.cos(a0))+','+f(src[1]+r*Math.sin(a0))+' A'+r+','+r+' 0 0 1 '+f(src[0]+r*Math.cos(a1))+','+f(src[1]+r*Math.sin(a1))+'"/>';
-    });
-    s+='<rect class="obj" x="344" y="4" width="20" height="26" rx="3"/><circle class="obj-d" cx="354" cy="21" r="5"/><circle class="obj-d" cx="354" cy="10.5" r="2"/>';
-    s+=smk(1,118,30,130,68);
-    s+=smk(2,160,30,146,68);
-    s+=smk(3,78,24,78,50);
-    s+=smk(4,298,76,313,46);
-    return wrap('0 0 380 160',s);
-  }
-
-  var FIG={front:front,right:right,back:back,top:top,meter:meter,polar:polar,scene:scene,ears:ears};
-  var els=document.querySelectorAll('[data-fig]');
-  for(var i=0;i<els.length;i++){
-    var el=els[i],o={};
-    try{ if(el.getAttribute('data-o')) o=JSON.parse(el.getAttribute('data-o')); }catch(e){ o={}; }
-    try{ el.innerHTML=FIG[el.getAttribute('data-fig')](o); }catch(e){ if(window.console) console.error(e); }
-  }
-})();
-</script>
+</body>
+</html>
