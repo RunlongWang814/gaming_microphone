@@ -1,0 +1,6 @@
+config load C:\stm32\gaming_mic_fw\gaming_mic_fw.ioc
+project name gaming_mic_fw
+project toolchain CMake
+project path C:\stm32
+project generate
+exit

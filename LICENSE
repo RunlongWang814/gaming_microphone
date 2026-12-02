@@ -1,0 +1,42 @@
+USB Gaming Mic 许可证 / Licensing
+==================================
+
+本仓库分两部分授权。完整的许可证原文在 LICENSES/ 文件夹里。
+This repository is dual-licensed by content type. Full texts are in LICENSES/.
+
+
+1. 代码 / Software — MIT（LICENSES/MIT.txt）
+
+   - 固件/            （第三方部分除外，见第 3 条 / except third-party parts, see 3）
+   - 仿真/            MATLAB 脚本、Simulink 模型、生成的 C 代码
+   - 外壳/脚本/
+   - 资料/校准/、资料/指向性测试/、资料/频响测试/   （PC 端程序 / Windows tools）
+   - README、设计参考.md、资料/使用说明书/   （文档 / documentation）
+
+   Copyright (c) 2026 USB Gaming Mic contributors
+
+
+2. 硬件 / Hardware — CERN-OHL-P-2.0（LICENSES/CERN-OHL-P-2.0.txt）
+
+   - 电路板/          KiCad 工程、下单文件（Gerber、BOM、坐标）、导出的原理图、效果图和 STEP
+                      （电路板/厂家3D模型/ 除外，见第 3 条）
+   - 外壳/            可打印的 3MF、STL 和装配 STEP
+   - 采购清单BOM.xlsx
+
+   Copyright USB Gaming Mic contributors 2026.
+
+   This source describes Open Hardware and is licensed under the CERN-OHL-P v2.
+   You may redistribute and modify this documentation and make products using it
+   under the terms of the CERN-OHL-P v2 (https://cern.ch/cern-ohl).
+   This documentation is distributed WITHOUT ANY EXPRESS OR IMPLIED WARRANTY,
+   INCLUDING OF MERCHANTABILITY, SATISFACTORY QUALITY AND FITNESS FOR A
+   PARTICULAR PURPOSE. Please see the CERN-OHL-P v2 for applicable conditions.
+
+
+3. 第三方 / Third-party — 保留原来的许可证 / keep their own licences
+
+   - 固件/Drivers/STM32H7xx_HAL_Driver/   STMicroelectronics，BSD-3-Clause（见目录里的 LICENSE.txt）
+   - 固件/Drivers/CMSIS/                   Arm，Apache-2.0（见目录里的 LICENSE.txt）
+   - 固件/Middlewares/Third_Party/tinyusb/ TinyUSB，MIT（见目录里的 LICENSE）
+   - 固件/ 里 STM32CubeMX 生成的文件       按文件头里的说明 / as stated in each file header
+   - 电路板/厂家3D模型/                    元件厂家提供的 3D 模型 / vendor models

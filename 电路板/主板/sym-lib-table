@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "mainboard")(type "KiCad")(uri "${KIPRJMOD}/mainboard.kicad_sym")(options "")(descr "Project symbols (VDD_MIC power port)"))
+)

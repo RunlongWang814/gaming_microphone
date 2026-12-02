@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "gaming_microphone")(type "KiCad")(uri "${KIPRJMOD}/gaming_microphone.kicad_sym")(options "")(descr "Project symbols"))
+)

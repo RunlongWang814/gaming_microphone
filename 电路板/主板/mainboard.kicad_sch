@@ -1,0 +1,356 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "b5ae97b6-7393-52e1-9984-669e63594400")
+	(paper "A4")
+	(title_block
+		(title "底座主板（STM32H743VIT6）")
+		(date "2026-10-20")
+		(rev "v1")
+		(company "USB-C 鹅颈硅麦 DIY")
+		(comment 1 "4 页：电源与 USB / MCU / 麦克风接口 / 闭麦锁存与灯板接口")
+	)
+	(lib_symbols)
+	(text "USB-C 输入、ESD、电源开关、两路 LDO（闭麦只关 U3）"
+		(exclude_from_sim no)
+		(at 33.02 69.85 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "066809ea-3048-5836-aa99-7389046eb6de")
+	)
+	(text "电源开关 SW6 → Q3（P-MOS）：关掉后 USB 口以后全部断电，包括下面的常电域（设计参考 §19）"
+		(exclude_from_sim no)
+		(at 30.48 142.24 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1eba5ff1-532d-5d97-a029-f8f7af1d9c71")
+	)
+	(text "电源域"
+		(exclude_from_sim no)
+		(at 30.48 137.16 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "36fe3e49-445b-56bc-84fc-3b05c27c9e53")
+	)
+	(text "USB-C 鹅颈硅麦 · 底座主板"
+		(exclude_from_sim no)
+		(at 30.48 35.56 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "3f4f44d6-54be-5e99-9c17-c5b2098749a1")
+	)
+	(text "跨页信号：USB_DP / USB_DM、PDM_CKOUT、MIC_DA / MIC_DB、MIC_EN、NR_LED、LVL1–LVL12（全局标签）"
+		(exclude_from_sim no)
+		(at 30.48 166.37 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "45a34bdb-ff2e-5868-a09d-d8fd46a56911")
+	)
+	(text "常电域 VBUS（5 V，Q3 之后）：闭麦按键 SW1、施密特 U7、锁存器 U8、状态灯驱动 Q1/Q2、灯板插座 J5"
+		(exclude_from_sim no)
+		(at 30.48 146.05 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4e8f699f-647d-56cd-9df3-0e9b6a7ac57e")
+	)
+	(text "灯板（单独一块板）：12 段电平表 + 绿 / 红 / 蓝（降噪）状态灯，经 J5 插在主板前沿；主板上不装灯"
+		(exclude_from_sim no)
+		(at 30.48 170.18 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4ffc9f02-8ff6-53ae-813f-5cdb93738dcb")
+	)
+	(text "STM32H743VIT6 · DFSDM 双路 PDM · USB Audio · 硬件闭麦（麦头断电）"
+		(exclude_from_sim no)
+		(at 30.48 41.91 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+			(justify left bottom)
+		)
+		(uuid "7cb0ba85-1a08-5fff-808e-b180cf718a55")
+	)
+	(text "USB 烧录：按住 BOOT（SW3）再打开电源开关，进 ROM bootloader 的 USB DFU（设计参考 §13）"
+		(exclude_from_sim no)
+		(at 30.48 162.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7e2973bc-457c-5ecb-b467-5ab010ffbcef")
+	)
+	(text "麦克风域 VDD_MIC：U3 LP5907，EN ← MIC_EN → U6 时钟门控 → 鹅颈 J4 → 麦头板"
+		(exclude_from_sim no)
+		(at 30.48 153.67 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "836ccf33-9db9-55bd-8d40-93e066911926")
+	)
+	(text "常电域：闭麦按键、翻转锁存、状态灯驱动、灯板插座 J5"
+		(exclude_from_sim no)
+		(at 113.03 110.49 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a35b095b-780a-59d1-b0da-8f9c811f6fda")
+	)
+	(text "MCU 域 +3V3：U2 TLV75733P，EN 接 VBUS（电源开着就有电，闭麦不关）"
+		(exclude_from_sim no)
+		(at 30.48 149.86 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b73a6924-6849-5e6a-95ba-5c23d330c2c2")
+	)
+	(text "PDM 时钟门控、鹅颈接口 J4"
+		(exclude_from_sim no)
+		(at 33.02 110.49 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bc3df503-7889-5bc6-9fc1-90be0cca61bc")
+	)
+	(text "STM32H743VIT6 最小系统、SWD / UART、BOOT / RESET"
+		(exclude_from_sim no)
+		(at 113.03 69.85 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c4c291e0-ae18-50cc-bc81-da93182dc1f4")
+	)
+	(text "闭麦 = 麦头断电：MIC_EN = 0 时 U3 关断、U6 停时钟；MCU 照常运行，经 PB9 读闭麦状态（设计参考 §20）"
+		(exclude_from_sim no)
+		(at 30.48 158.75 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "dfc61dc2-1676-5d5e-a542-8a1b22bb6c8f")
+	)
+	(sheet
+		(at 110.49 55.88)
+		(size 60.96 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "2361328a-b2a1-5d8f-864a-d3bf9ff1c0c3")
+		(property "Sheetname" "MCU"
+			(at 110.49 55.1684 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mcu.kicad_sch"
+			(at 110.49 81.8646 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "mainboard"
+				(path "/b5ae97b6-7393-52e1-9984-669e63594400"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30.48 55.88)
+		(size 60.96 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "5a85d7ff-ea56-5c07-92cf-fbe92fefbb5e")
+		(property "Sheetname" "电源与 USB"
+			(at 30.48 55.1684 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power_usb.kicad_sch"
+			(at 30.48 81.8646 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "mainboard"
+				(path "/b5ae97b6-7393-52e1-9984-669e63594400"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 110.49 96.52)
+		(size 60.96 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "7190f587-cdee-5d6e-a9cd-c83744624454")
+		(property "Sheetname" "闭麦锁存与灯板接口"
+			(at 110.49 95.8084 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mute_led.kicad_sch"
+			(at 110.49 122.5046 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "mainboard"
+				(path "/b5ae97b6-7393-52e1-9984-669e63594400"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30.48 96.52)
+		(size 60.96 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "ead52b13-6667-5e7c-8e50-b3f9d1767979")
+		(property "Sheetname" "麦克风接口"
+			(at 30.48 95.8084 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mic_if.kicad_sch"
+			(at 30.48 122.5046 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "mainboard"
+				(path "/b5ae97b6-7393-52e1-9984-669e63594400"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

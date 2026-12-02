@@ -1,0 +1,47 @@
+# KiCad 自动备份和本机文件
+*-backups/
+fp-info-cache
+*.kicad_prl
+_autosave-*
+~_autosave-*
+*.lck
+
+# 手动备份的快照，集中在 _备份/（以后的历史版本用 git 记录）
+_备份/
+backup-*/
+
+# 带个人文字的版本（顶面带字的底座、个人版说明书等），只在本机
+_个人版/
+
+# Fabrication Toolkit 每次导出时自动备份的旧下单文件
+电路板/*/production/backups/
+
+# MATLAB / Simulink 生成物
+slprj/
+*.slxc
+*.asv
+
+# Office 临时文件
+~$*
+
+# 旧版本外壳导出（底座 v9–v16、麦头 v6–v8）：只在本机留着，仓库里只放当前版本
+外壳/旧版本/
+
+# 固件编译输出、CubeIDE 的工作区文件、各人自己的 VS Code 设置
+固件/build/
+固件/.metadata/
+固件/.vscode/
+
+# 校准向导和测试程序每次运行生成的记录
+资料/*/记录/
+
+# CubeMX 拷进来的 CMSIS 只留编译用到的（其余 60 多 MB 是 DSP 库和其他 H7 型号的头文件，CubeMX 重新生成时会再拷）
+固件/Drivers/CMSIS/*
+!固件/Drivers/CMSIS/Include/
+!固件/Drivers/CMSIS/Device/
+!固件/Drivers/CMSIS/LICENSE.txt
+固件/Drivers/CMSIS/Device/ST/STM32H7xx/Source/
+固件/Drivers/CMSIS/Device/ST/STM32H7xx/Include/*
+!固件/Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h
+!固件/Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h743xx.h
+!固件/Drivers/CMSIS/Device/ST/STM32H7xx/Include/system_stm32h7xx.h

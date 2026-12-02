@@ -1,0 +1,30 @@
+(version 1)
+
+# USB D+/D- (USB_DP / USB_DM): 90 ohm edge-coupled pair on F.Cu over the In1 GND plane,
+# JLC04161H-7628 stackup: 0.25 mm traces, 0.18 mm gap (2-D field solver, see 设计参考 §26).
+(rule "USB D+/D- width"
+    (condition "A.NetName == 'USB_DP' || A.NetName == 'USB_DM'")
+    (constraint track_width (min 0.2mm) (opt 0.25mm) (max 0.3mm)))
+
+# total routed length of USB_DP and USB_DM must match within 0.1 mm
+(rule "USB D+/D- length match"
+    (condition "A.NetName == 'USB_DP' || A.NetName == 'USB_DM'")
+    (constraint skew (max 0.1mm)))
+
+# crystal Y1 (rule area "XTAL" around Y1, C8, C9): no other signal may cross it on any layer
+(rule "Crystal area: no other signals"
+    (severity warning)
+    (condition "A.intersectsArea('XTAL') && A.NetName != 'GND' && A.NetName != 'Net-(U5-PH0)' && A.NetName != 'Net-(U5-PH1)'")
+    (constraint disallow track via))
+
+# top-layer GND pour: stay 0.5 mm off the USB pair (keeps it at 90 ohm: 89.8 ohm with the pour at 0.5 mm)
+# and 0.3 mm off the oscillator lines (less stray capacitance), like the crystal's own ground island
+(rule "Top GND pour: USB clearance"
+    (layer "F.Cu")
+    (condition "A.Type == 'Zone' && (B.NetName == 'USB_DP' || B.NetName == 'USB_DM')")
+    (constraint clearance (min 0.5mm)))
+
+(rule "Top GND pour: oscillator clearance"
+    (layer "F.Cu")
+    (condition "A.Type == 'Zone' && (B.NetName == 'Net-(U5-PH0)' || B.NetName == 'Net-(U5-PH1)')")
+    (constraint clearance (min 0.3mm)))
